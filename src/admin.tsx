@@ -34,9 +34,14 @@ adminRoutes.get('/', (c) => {
                         </h1>
                         <p class="text-gray-300 text-sm mt-1">AI Executive Leadership Program Management</p>
                     </div>
-                    <a href="/" class="px-6 py-2 bg-white text-gray-900 font-bold rounded-lg hover:bg-gray-100 transition">
-                        <i class="fas fa-home mr-2"></i>메인으로
-                    </a>
+                    <div class="flex gap-3">
+                        <a href="/" class="px-6 py-2 bg-white text-gray-900 font-bold rounded-lg hover:bg-gray-100 transition">
+                            <i class="fas fa-home mr-2"></i>메인으로
+                        </a>
+                        <a href="/api/admin/logout" class="px-6 py-2 bg-red-500 text-white font-bold rounded-lg hover:bg-red-600 transition">
+                            <i class="fas fa-sign-out-alt mr-2"></i>로그아웃
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

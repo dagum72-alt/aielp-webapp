@@ -337,12 +337,22 @@ applyRoutes.get('/', (c) => {
                             
                             <div id="referrerFields" class="hidden space-y-4">
                                 <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-2">추천인 이름</label>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2">동문 추천인 이름</label>
                                     <input type="text" name="referrer_name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
                                 </div>
                                 <div>
-                                    <label class="block text-sm font-bold text-gray-700 mb-2">추천인 이메일</label>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2">동문 추천인 이메일</label>
                                     <input type="email" name="referrer_email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-gray-700 mb-2">
+                                        추천인 이름 <span class="text-gray-400 text-xs">(선택사항)</span>
+                                    </label>
+                                    <input type="text" name="general_referrer_name" placeholder="AIELP를 추천해 주신 분이 있다면 입력해주세요" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent">
+                                    <p class="text-xs text-gray-500 mt-1">지인, 동료, 업체 관계자 등 추천인이 있다면 입력해주세요</p>
                                 </div>
                             </div>
                             
