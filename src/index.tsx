@@ -759,92 +759,116 @@ app.get('/', (c) => {
                     </p>
                 </div>
                 
-                <div class="grid md:grid-cols-4 gap-6 max-w-7xl mx-auto">
+                <div class="grid md:grid-cols-4 gap-6 max-w-7xl mx-auto text-white">
                     <!-- 얼리버드 220만원 -->
-                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-[#ace3fc]">
-                        <div class="text-sm text-[#ace3fc] font-bold mb-2">EARLY BIRD</div>
-                        <h3 class="text-2xl font-bold mb-4">얼리 전략 리더 등록</h3>
-                        <div class="text-4xl font-black mb-4">220<span class="text-2xl">만원</span></div>
-                        <p class="text-[#ace3fc] text-sm mb-6">선착순 10명 한정</p>
-                        <ul class="space-y-3 mb-8 text-sm">
-                            <li class="flex items-start gap-2">
-                                <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>전체 혜택 동일 제공</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>AIELP인증서</span>
-                            </li>
-                        </ul>
-                        <a href="/apply?type=early_bird" class="block text-center px-6 py-3 bg-[#fd6f22] text-white font-bold rounded-lg hover:opacity-90 transition">
-                            지원하기
-                        </a>
+                    <div class="relative overflow-hidden rounded-2xl shadow-xl group">
+                        <div class="absolute inset-0">
+                            <img src="/static/images/pricing_background.png" alt="" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-600/80 to-purple-600/80"></div>
+                        </div>
+                        <div class="relative p-8">
+                            <div class="text-xs text-blue-200 font-bold mb-2 tracking-wider">EARLY BIRD</div>
+                            <h3 class="text-xl font-bold mb-3">얼리 전략 리더 등록</h3>
+                            <div class="text-5xl font-black mb-3">220<span class="text-xl">만원</span></div>
+                            <p class="text-blue-200 text-sm mb-6">선착순 10명 한정</p>
+                            <ul class="space-y-2 mb-8 text-sm">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-yellow-300 mt-1"></i>
+                                    <span>전체 혜택 동일 제공</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-yellow-300 mt-1"></i>
+                                    <span>AIELP인증서</span>
+                                </li>
+                            </ul>
+                            <a href="/apply?type=early_bird" class="block text-center px-6 py-3 bg-white text-blue-600 font-bold rounded-lg hover:bg-yellow-300 hover:text-gray-900 transition-all duration-300 shadow-lg">
+                                지원하기
+                            </a>
+                        </div>
                     </div>
                     
                     <!-- 2월 28일 특별가 250만원 -->
-                    <div class="bg-[#fd6f22] p-8 rounded-2xl border-4 border-yellow-300 transform scale-105 shadow-2xl relative">
-                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-300 text-[#093274] px-4 py-1 rounded-full text-xs font-bold">
-                            2/28까지 한정
+                    <div class="relative overflow-hidden rounded-2xl shadow-2xl transform md:scale-110 z-10 group">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-yellow-400 to-orange-400 text-gray-900 px-4 py-1 rounded-full text-xs font-bold shadow-lg z-20">
+                            2/28까지 한정 ⭐
                         </div>
-                        <div class="text-sm text-yellow-100 font-bold mb-2 mt-4">SPECIAL OFFER</div>
-                        <h3 class="text-2xl font-bold mb-4">특별 얼리버드</h3>
-                        <div class="text-4xl font-black mb-4">250<span class="text-2xl">만원</span></div>
-                        <p class="text-yellow-100 text-sm mb-6">2월 28일까지 등록 시</p>
-                        <ul class="space-y-3 mb-8 text-sm">
-                            <li class="flex items-start gap-2">
-                                <i class="fas fa-check text-yellow-300 mt-1"></i>
-                                <span>전체 혜택 동일 제공</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <i class="fas fa-check text-yellow-300 mt-1"></i>
-                                <span>AIELP인증서</span>
-                            </li>
-                        </ul>
-                        <a href="/apply?type=special_early" class="block text-center px-6 py-3 bg-white text-[#fd6f22] font-bold rounded-lg hover:bg-yellow-300 transition">
-                            지원하기
-                        </a>
+                        <div class="absolute inset-0">
+                            <img src="/static/images/pricing_background.png" alt="" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-br from-orange-500/90 to-pink-600/90"></div>
+                        </div>
+                        <div class="relative p-8 pt-10">
+                            <div class="text-xs text-yellow-200 font-bold mb-2 tracking-wider">SPECIAL OFFER</div>
+                            <h3 class="text-xl font-bold mb-3">특별 얼리버드</h3>
+                            <div class="text-5xl font-black mb-3">250<span class="text-xl">만원</span></div>
+                            <p class="text-yellow-100 text-sm mb-6">2월 28일까지 등록 시</p>
+                            <ul class="space-y-2 mb-8 text-sm">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-yellow-300 mt-1"></i>
+                                    <span>전체 혜택 동일 제공</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-yellow-300 mt-1"></i>
+                                    <span>AIELP인증서</span>
+                                </li>
+                            </ul>
+                            <a href="/apply?type=special_early" class="block text-center px-6 py-3 bg-white text-orange-600 font-bold rounded-lg hover:bg-yellow-300 hover:text-gray-900 transition-all duration-300 shadow-lg">
+                                지원하기
+                            </a>
+                        </div>
                     </div>
                     
                     <!-- 법인 252만원 -->
-                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-[#ace3fc]">
-                        <div class="text-sm text-[#ace3fc] font-bold mb-2">CORPORATE</div>
-                        <h3 class="text-2xl font-bold mb-4">법인 2인 이상 등록</h3>
-                        <div class="text-4xl font-black mb-4">252<span class="text-2xl">만원</span></div>
-                        <p class="text-[#ace3fc] text-sm mb-6">1인당 가격 (10% 할인)</p>
-                        <ul class="space-y-3 mb-8 text-sm">
-                            <li class="flex items-start gap-2">
-                                <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>전체 혜택 동일 제공</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>AIELP인증서</span>
-                            </li>
-                        </ul>
-                        <a href="/apply?type=corporate" class="block text-center px-6 py-3 bg-[#ace3fc] text-[#093274] font-bold rounded-lg hover:bg-white transition">
-                            지원하기
-                        </a>
+                    <div class="relative overflow-hidden rounded-2xl shadow-xl group">
+                        <div class="absolute inset-0">
+                            <img src="/static/images/pricing_background.png" alt="" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/80 to-blue-600/80"></div>
+                        </div>
+                        <div class="relative p-8">
+                            <div class="text-xs text-blue-200 font-bold mb-2 tracking-wider">CORPORATE</div>
+                            <h3 class="text-xl font-bold mb-3">법인 2인 이상 등록</h3>
+                            <div class="text-5xl font-black mb-3">252<span class="text-xl">만원</span></div>
+                            <p class="text-blue-200 text-sm mb-6">1인당 가격 (10% 할인)</p>
+                            <ul class="space-y-2 mb-8 text-sm">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-yellow-300 mt-1"></i>
+                                    <span>전체 혜택 동일 제공</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-yellow-300 mt-1"></i>
+                                    <span>AIELP인증서</span>
+                                </li>
+                            </ul>
+                            <a href="/apply?type=corporate" class="block text-center px-6 py-3 bg-white text-indigo-600 font-bold rounded-lg hover:bg-blue-300 hover:text-gray-900 transition-all duration-300 shadow-lg">
+                                지원하기
+                            </a>
+                        </div>
                     </div>
                     
                     <!-- 일반 280만원 -->
-                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-[#ace3fc]">
-                        <div class="text-sm text-[#ace3fc] font-bold mb-2">REGULAR</div>
-                        <h3 class="text-2xl font-bold mb-4">일반 등록</h3>
-                        <div class="text-4xl font-black mb-4">280<span class="text-2xl">만원</span></div>
-                        <p class="text-[#ace3fc] text-sm mb-6">정상 수강료</p>
-                        <ul class="space-y-3 mb-8 text-sm">
-                            <li class="flex items-start gap-2">
-                                <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>전체 혜택 동일 제공</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>AIELP인증서</span>
-                            </li>
-                        </ul>
-                        <a href="/apply?type=regular" class="block text-center px-6 py-3 bg-white text-[#093274] font-bold rounded-lg hover:bg-[#ace3fc] transition">
-                            지원하기
-                        </a>
+                    <div class="relative overflow-hidden rounded-2xl shadow-xl group">
+                        <div class="absolute inset-0">
+                            <img src="/static/images/pricing_background.png" alt="" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-br from-purple-600/80 to-pink-600/80"></div>
+                        </div>
+                        <div class="relative p-8">
+                            <div class="text-xs text-purple-200 font-bold mb-2 tracking-wider">REGULAR</div>
+                            <h3 class="text-xl font-bold mb-3">일반 등록</h3>
+                            <div class="text-5xl font-black mb-3">280<span class="text-xl">만원</span></div>
+                            <p class="text-purple-200 text-sm mb-6">정상 수강료</p>
+                            <ul class="space-y-2 mb-8 text-sm">
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-yellow-300 mt-1"></i>
+                                    <span>전체 혜택 동일 제공</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fas fa-check text-yellow-300 mt-1"></i>
+                                    <span>AIELP인증서</span>
+                                </li>
+                            </ul>
+                            <a href="/apply?type=regular" class="block text-center px-6 py-3 bg-white text-purple-600 font-bold rounded-lg hover:bg-pink-300 hover:text-gray-900 transition-all duration-300 shadow-lg">
+                                지원하기
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
