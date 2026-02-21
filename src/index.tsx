@@ -680,10 +680,10 @@ app.get('/', (c) => {
                 <div class="mt-8 space-y-8">
                     <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">AIELP 강사진</h3>
                     <div class="bg-white p-6 rounded-xl shadow-lg">
-                        <img src="/static/images/instructors_1.png" alt="AIELP 강사진 소개 1" class="w-full rounded-lg">
+                        <img src="/static/images/instructors_2.png" alt="AIELP 강사진 소개 2" class="w-full rounded-lg">
                     </div>
                     <div class="bg-white p-6 rounded-xl shadow-lg">
-                        <img src="/static/images/instructors_2.png" alt="AIELP 강사진 소개 2" class="w-full rounded-lg">
+                        <img src="/static/images/instructors_1.png" alt="AIELP 강사진 소개 1" class="w-full rounded-lg">
                     </div>
                 </div>
                 
@@ -742,9 +742,15 @@ app.get('/', (c) => {
         </section>
 
         <!-- Pricing Section -->
-        <section class="py-20 bg-[#093274] text-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
+        <section class="py-20 relative overflow-hidden">
+            <!-- 배경 이미지 -->
+            <div class="absolute inset-0 z-0">
+                <img src="/static/images/pricing_background.png" alt="배경" class="w-full h-full object-cover opacity-20">
+                <div class="absolute inset-0 bg-[#093274]/90"></div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16 text-white">
                     <h2 class="text-4xl lg:text-5xl font-black mb-4">
                         등록 안내
                     </h2>
