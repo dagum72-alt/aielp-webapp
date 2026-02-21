@@ -442,35 +442,36 @@ app.get('/', (c) => {
         <!-- Course Schedule Section -->
         <section class="py-16 bg-white border-b-4 border-[#fd6f22]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-gradient-to-r from-[#093274] to-[#1a5cb8] rounded-2xl p-8 text-white">
-                    <div class="text-center mb-8">
-                        <h2 class="text-3xl font-black mb-2">AIELP 제2기 과정 안내</h2>
-                        <p class="text-[#ace3fc]">AI Executive Leadership Program</p>
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-black mb-2" style="color: #093274;">AIELP 제2기 과정 안내</h2>
+                    <p class="text-gray-600">AI Executive Leadership Program</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <!-- 교육 일정 박스 (파스텔 블루) -->
+                    <div class="bg-gradient-to-br from-blue-100 to-blue-50 p-8 rounded-2xl shadow-lg border-2 border-blue-200">
+                        <div class="text-blue-700 text-sm font-bold mb-3">
+                            <i class="fas fa-calendar-alt mr-2"></i>교육 일정
+                        </div>
+                        <div class="text-xl font-bold mb-2 text-gray-900">2026년 4월 15일 ~ 7월 22일</div>
+                        <div class="text-sm text-blue-600">매주 수요일 PM 6:00~9:00</div>
+                        <div class="text-sm text-blue-600">(석식 제공)</div>
                     </div>
-                    <div class="grid md:grid-cols-3 gap-6">
-                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-                            <div class="text-[#ace3fc] text-sm font-bold mb-2">
-                                <i class="fas fa-calendar-alt mr-2"></i>교육 일정
-                            </div>
-                            <div class="text-lg font-bold mb-1">2026년 4월 15일 ~ 7월 22일</div>
-                            <div class="text-sm text-[#ace3fc]">매주 수요일 PM 6:00~9:00</div>
-                            <div class="text-sm text-[#ace3fc]">(석식 제공)</div>
+                    <!-- 교육 장소 박스 (파스텔 핑크) -->
+                    <div class="bg-gradient-to-br from-pink-100 to-pink-50 p-8 rounded-2xl shadow-lg border-2 border-pink-200">
+                        <div class="text-pink-700 text-sm font-bold mb-3">
+                            <i class="fas fa-map-marker-alt mr-2"></i>교육 장소
                         </div>
-                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-                            <div class="text-[#ace3fc] text-sm font-bold mb-2">
-                                <i class="fas fa-map-marker-alt mr-2"></i>교육 장소
-                            </div>
-                            <div class="text-lg font-bold mb-1">부산 벡스코 컨벤션홀</div>
-                            <div class="text-sm text-[#ace3fc]">6층 50명</div>
+                        <div class="text-xl font-bold mb-2 text-gray-900">부산 벡스코 컨벤션홀</div>
+                        <div class="text-sm text-pink-600">50명</div>
+                    </div>
+                    <!-- 수강료 박스 (파스텔 그린) -->
+                    <div class="bg-gradient-to-br from-green-100 to-green-50 p-8 rounded-2xl shadow-lg border-2 border-green-200">
+                        <div class="text-green-700 text-sm font-bold mb-3">
+                            <i class="fas fa-won-sign mr-2"></i>수강료
                         </div>
-                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
-                            <div class="text-[#ace3fc] text-sm font-bold mb-2">
-                                <i class="fas fa-won-sign mr-2"></i>수강료
-                            </div>
-                            <div class="text-lg font-bold mb-1">280만원</div>
-                            <div class="text-xs text-[#ace3fc]">계좌: 국민 114001-04-227840</div>
-                            <div class="text-xs text-[#ace3fc]">(예금주: 정다금/한국인공지능전문교육원)</div>
-                        </div>
+                        <div class="text-xl font-bold mb-2 text-gray-900">280만원</div>
+                        <div class="text-xs text-green-600">계좌: 국민 114001-04-227840</div>
+                        <div class="text-xs text-green-600">(예금주: 정다금/한국인공지능전문교육원)</div>
                     </div>
                 </div>
             </div>
@@ -658,24 +659,27 @@ app.get('/', (c) => {
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
                     <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mb-4">
-                        AIELP 강의 계획표
+                        AIELP 1기 강의 계획표
                     </h2>
                     <p class="text-xl text-gray-600">
                         13주 실전 중심 전략 교육 과정
                     </p>
                 </div>
                 
-                <!-- Curriculum Images -->
-                <div class="space-y-8">
+                <!-- AIELP 1기 강의 계획표 이미지 -->
+                <div class="space-y-8 mb-12">
                     <div class="bg-white p-6 rounded-xl shadow-lg">
-                        <img src="/static/images/curriculum_page1.png" alt="AIELP 강의 계획표 1-5주차" class="w-full rounded-lg">
+                        <img src="/static/images/curriculum_page1.png" alt="AIELP 1기 강의 계획표 1-5주차" class="w-full rounded-lg">
                     </div>
                     <div class="bg-white p-6 rounded-xl shadow-lg">
-                        <img src="/static/images/curriculum_page2.png" alt="AIELP 강의 계획표 6-13주차" class="w-full rounded-lg">
+                        <img src="/static/images/curriculum_page2.png" alt="AIELP 1기 강의 계획표 6-13주차" class="w-full rounded-lg">
                     </div>
                 </div>
                 
-                <!-- AIELP 강사진 카드뉴스 -->
+                <!-- AIELP 강사진 (추후 이미지 추가 예정) -->
+                <!-- TODO: AIELP 강사진 이미지 추가 필요 -->
+                
+                <!-- AIELP 제2기 강사진 카드뉴스 -->
                 <div class="mt-8 space-y-8">
                     <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">AIELP 제2기 강사진</h3>
                     <div class="bg-white p-6 rounded-xl shadow-lg">
@@ -724,7 +728,7 @@ app.get('/', (c) => {
                     
                     <div class="text-center p-8 bg-gradient-to-br from-green-50 to-green-100 rounded-xl">
                         <i class="fas fa-flag text-5xl text-[#093274] mb-4"></i>
-                        <h3 class="text-lg font-bold text-gray-900 mb-2">정부지원사업 우선 협업</h3>
+                        <h3 class="text-lg font-bold text-gray-900 mb-2 whitespace-nowrap">정부지원사업 우선 협업</h3>
                         <p class="text-sm text-gray-600">AI 관련 정부 과제 연계</p>
                     </div>
                     
@@ -763,7 +767,7 @@ app.get('/', (c) => {
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>전략 리더 인증 배지</span>
+                                <span>AIELP인증서</span>
                             </li>
                         </ul>
                         <a href="/apply?type=early_bird" class="block text-center px-6 py-3 bg-[#fd6f22] text-white font-bold rounded-lg hover:opacity-90 transition">
@@ -787,11 +791,7 @@ app.get('/', (c) => {
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="fas fa-check text-yellow-300 mt-1"></i>
-                                <span>특별 할인 적용</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <i class="fas fa-check text-yellow-300 mt-1"></i>
-                                <span>우선 상담 제공</span>
+                                <span>AIELP인증서</span>
                             </li>
                         </ul>
                         <a href="/apply?type=special_early" class="block text-center px-6 py-3 bg-white text-[#fd6f22] font-bold rounded-lg hover:bg-yellow-300 transition">
@@ -808,11 +808,11 @@ app.get('/', (c) => {
                         <ul class="space-y-3 mb-8 text-sm">
                             <li class="flex items-start gap-2">
                                 <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>조직 맞춤 컨설팅</span>
+                                <span>전체 혜택 동일 제공</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>그룹 프로젝트 지원</span>
+                                <span>AIELP인증서</span>
                             </li>
                         </ul>
                         <a href="/apply?type=corporate" class="block text-center px-6 py-3 bg-[#ace3fc] text-[#093274] font-bold rounded-lg hover:bg-white transition">
@@ -829,17 +829,15 @@ app.get('/', (c) => {
                         <ul class="space-y-3 mb-8 text-sm">
                             <li class="flex items-start gap-2">
                                 <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>전체 혜택 제공</span>
+                                <span>전체 혜택 동일 제공</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>AIELP 인증서</span>
+                                <span>AIELP인증서</span>
                             </li>
                         </ul>
                         <a href="/apply?type=regular" class="block text-center px-6 py-3 bg-white text-[#093274] font-bold rounded-lg hover:bg-[#ace3fc] transition">
                             지원하기
-                        </a>
-                    </div>
                         </a>
                     </div>
                 </div>
