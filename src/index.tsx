@@ -676,19 +676,19 @@ app.get('/', (c) => {
                     </div>
                 </div>
                 
-                <!-- AIELP 강사진 (추후 이미지 추가 예정) -->
-                <!-- TODO: AIELP 강사진 이미지 추가 필요 -->
-                
-                <!-- AIELP 제2기 강사진 카드뉴스 -->
+                <!-- AIELP 강사진 -->
                 <div class="mt-8 space-y-8">
-                    <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">AIELP 제2기 강사진</h3>
+                    <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">AIELP 강사진</h3>
                     <div class="bg-white p-6 rounded-xl shadow-lg">
-                        <img src="/static/images/instructors_1.png" alt="AIELP 제2기 강사진 소개 1" class="w-full rounded-lg">
+                        <img src="/static/images/instructors_1.png" alt="AIELP 강사진 소개 1" class="w-full rounded-lg">
                     </div>
                     <div class="bg-white p-6 rounded-xl shadow-lg">
-                        <img src="/static/images/instructors_2.png" alt="AIELP 제2기 강사진 소개 2" class="w-full rounded-lg">
+                        <img src="/static/images/instructors_2.png" alt="AIELP 강사진 소개 2" class="w-full rounded-lg">
                     </div>
                 </div>
+                
+                <!-- AIELP 제2기 강사진 (추후 이미지 추가 예정) -->
+                <!-- TODO: AIELP 제2기 강사진 이미지 추가 필요 -->
                 
                 <div class="mt-12 text-center">
                     <div class="bg-blue-50 border-l-4 border-[#093274] p-6 rounded-lg inline-block">
@@ -914,15 +914,14 @@ app.get('/', (c) => {
                         </div>
                     </div>
                     
-                    <!-- News Card 3: 기업홍보영상 샘플 (파스텔톤) -->
+                    <!-- News Card 3: 기업홍보영상 샘플 -->
                     <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
-                        <div class="relative h-64 overflow-hidden bg-gradient-to-br from-purple-100 to-purple-50">
-                            <div class="absolute inset-0 flex items-center justify-center">
-                                <i class="fas fa-video text-purple-400 text-6xl opacity-40"></i>
-                            </div>
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="/static/images/aielp_benefits.png" alt="13주 무결석자 혜택" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                             <div class="absolute bottom-4 left-4 right-4">
-                                <div class="text-purple-700 text-sm font-medium mb-1">2026.02.10</div>
-                                <h3 class="text-gray-900 text-2xl font-bold">13주 무결석자 혜택</h3>
+                                <div class="text-white text-sm font-medium mb-1">2026.02.10</div>
+                                <h3 class="text-white text-2xl font-bold">13주 무결석자 혜택</h3>
                             </div>
                         </div>
                         <div class="p-6">
