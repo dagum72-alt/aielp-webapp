@@ -162,8 +162,13 @@ app.get('/news/instructors', (c) => {
             </div>
             <h1 class="text-4xl font-black text-gray-900 mb-6">AIELP 제2기 강사진 소개</h1>
             <div class="bg-white p-8 rounded-xl shadow-lg mb-6">
-                <p class="text-gray-600 mb-4">AI Executive Leadership Program 제2기 전문 강사진을 소개합니다.</p>
-                <p class="text-sm text-gray-500">📌 강사진 카드뉴스 이미지가 업로드되면 이곳에 표시됩니다.</p>
+                <p class="text-gray-600 mb-6">AI Executive Leadership Program 제2기 전문 강사진을 소개합니다.</p>
+                
+                <!-- 강사진 카드뉴스 이미지 -->
+                <div class="space-y-6">
+                    <img src="/static/images/instructors_1.png" alt="AIELP 제2기 강사진 소개 1" class="w-full rounded-lg shadow-md">
+                    <img src="/static/images/instructors_2.png" alt="AIELP 제2기 강사진 소개 2" class="w-full rounded-lg shadow-md">
+                </div>
             </div>
             <div class="bg-blue-50 border-l-4 border-[#093274] p-6 rounded-lg">
                 <p class="text-gray-700">
@@ -201,6 +206,12 @@ app.get('/news/promotion', (c) => {
                 <p class="text-gray-700 mb-4">
                     AIELP 제2기 등록 시 2월 28일까지 특별 가격을 제공합니다.
                 </p>
+                
+                <!-- AIELP 2기 과정 안내 카드뉴스 -->
+                <div class="my-6">
+                    <img src="/static/images/course_info.png" alt="AIELP 2기 과정 안내" class="w-full rounded-lg shadow-md">
+                </div>
+                
                 <div class="grid md:grid-cols-2 gap-6 my-6">
                     <div class="bg-gradient-to-br from-[#fd6f22] to-orange-400 p-6 rounded-lg text-white">
                         <div class="text-sm mb-2">SPECIAL PRICE</div>
@@ -213,7 +224,6 @@ app.get('/news/promotion', (c) => {
                         <div class="text-sm">선착순 10명 한정 (60만원 할인)</div>
                     </div>
                 </div>
-                <p class="text-sm text-gray-500 mt-4">📌 프로모션 상세 이미지가 업로드되면 이곳에 표시됩니다.</p>
             </div>
             <div class="bg-yellow-50 border-l-4 border-[#fd6f22] p-6 rounded-lg mb-6">
                 <h3 class="font-bold text-gray-900 mb-2">혜택 안내</h3>
@@ -329,9 +339,15 @@ app.get('/', (c) => {
         <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-md">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex justify-between items-center h-16">
-                    <div class="flex items-center">
-                        <h1 class="text-xl font-black" style="color: #093274;">AIELP</h1>
-                        <span class="ml-2 text-sm text-gray-600">최고위과정</span>
+                    <div class="flex items-center gap-4">
+                        <img src="/static/images/kaiei_logo.png" alt="한국인공지능전문교육원 로고" class="h-10 w-10">
+                        <div class="flex flex-col">
+                            <div class="text-xs text-gray-600">한국인공지능전문교육원</div>
+                            <div class="flex items-center gap-2">
+                                <h1 class="text-xl font-black" style="color: #093274;">AIELP</h1>
+                                <span class="text-sm text-gray-600">최고위과정</span>
+                            </div>
+                        </div>
                     </div>
                     <div class="hidden md:flex items-center space-x-8">
                         <a href="#intro" class="text-gray-700 hover:text-[#fd6f22] font-medium transition">교육원소개</a>
@@ -417,6 +433,43 @@ app.get('/', (c) => {
                         <div class="flex items-center gap-2">
                             <i class="fas fa-check-circle text-[#fd6f22]"></i>
                             <span>실전 중심 교육</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Schedule Section -->
+        <section class="py-16 bg-white border-b-4 border-[#fd6f22]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-gradient-to-r from-[#093274] to-[#1a5cb8] rounded-2xl p-8 text-white">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-black mb-2">AIELP 제2기 과정 안내</h2>
+                        <p class="text-[#ace3fc]">AI Executive Leadership Program</p>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
+                            <div class="text-[#ace3fc] text-sm font-bold mb-2">
+                                <i class="fas fa-calendar-alt mr-2"></i>교육 일정
+                            </div>
+                            <div class="text-lg font-bold mb-1">2026년 4월 15일 ~ 7월 22일</div>
+                            <div class="text-sm text-[#ace3fc]">매주 수요일 PM 6:00~9:00</div>
+                            <div class="text-sm text-[#ace3fc]">(석식 제공)</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
+                            <div class="text-[#ace3fc] text-sm font-bold mb-2">
+                                <i class="fas fa-map-marker-alt mr-2"></i>교육 장소
+                            </div>
+                            <div class="text-lg font-bold mb-1">부산 벡스코 컨벤션홀</div>
+                            <div class="text-sm text-[#ace3fc]">6층 50명</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm p-6 rounded-xl">
+                            <div class="text-[#ace3fc] text-sm font-bold mb-2">
+                                <i class="fas fa-won-sign mr-2"></i>수강료
+                            </div>
+                            <div class="text-lg font-bold mb-1">280만원</div>
+                            <div class="text-xs text-[#ace3fc]">계좌: 국민 114001-04-227840</div>
+                            <div class="text-xs text-[#ace3fc]">(예금주: 정다금/한국인공지능전문교육원)</div>
                         </div>
                     </div>
                 </div>
@@ -622,14 +675,25 @@ app.get('/', (c) => {
                     </div>
                 </div>
                 
+                <!-- AIELP 강사진 카드뉴스 -->
+                <div class="mt-8 space-y-8">
+                    <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">AIELP 제2기 강사진</h3>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <img src="/static/images/instructors_1.png" alt="AIELP 제2기 강사진 소개 1" class="w-full rounded-lg">
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <img src="/static/images/instructors_2.png" alt="AIELP 제2기 강사진 소개 2" class="w-full rounded-lg">
+                    </div>
+                </div>
+                
                 <div class="mt-12 text-center">
                     <div class="bg-blue-50 border-l-4 border-[#093274] p-6 rounded-lg inline-block">
                         <p class="text-gray-700 font-medium mb-2">
                             <i class="fas fa-info-circle text-[#093274] mr-2"></i>
-                            <strong>매주 목요일</strong> 오후 2시 ~ 6시 (4시간)
+                            <strong>매주 수요일</strong> PM 6:00~9:00 (석식 제공)
                         </p>
                         <p class="text-gray-600 text-sm">
-                            총 13주, 52시간 + 1:1 멘토링 별도 진행
+                            12주 + 수료식 = 13주, 39시간 + 1:1 멘토링 별도 진행
                         </p>
                     </div>
                 </div>
@@ -815,40 +879,59 @@ app.get('/', (c) => {
                 
                 <div class="grid md:grid-cols-3 gap-8">
                     <!-- News Card 1: 강사진 소개 -->
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow">
-                        <div class="h-48 bg-gradient-to-br from-[#093274] to-[#ace3fc]"></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="/static/images/instructors_1.png" alt="AIELP 제2기 강사진" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <div class="text-white text-sm font-medium mb-1">2026.02.10</div>
+                                <h3 class="text-white text-2xl font-bold">AIELP 제2기 강사진 소개</h3>
+                            </div>
+                        </div>
                         <div class="p-6">
-                            <div class="text-sm text-gray-500 mb-2">2026.02.10</div>
-                            <h3 class="text-xl font-bold text-gray-900 mb-3">AIELP 제2기 강사진 소개</h3>
                             <p class="text-gray-600 mb-4">AI Executive Leadership Program 제2기 전문 강사진을 소개합니다.</p>
-                            <a href="/news/instructors" class="text-[#fd6f22] font-bold hover:underline">
-                                자세히 보기 →
+                            <a href="/news/instructors" class="inline-flex items-center text-[#fd6f22] font-bold hover:underline">
+                                자세히 보기 
+                                <i class="fas fa-arrow-right ml-2"></i>
                             </a>
                         </div>
                     </div>
                     
                     <!-- News Card 2: 프로모션 혜택 -->
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow">
-                        <div class="h-48 bg-gradient-to-br from-[#fd6f22] to-[#ace3fc]"></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="/static/images/course_info.png" alt="AIELP 2기 과정 안내" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <div class="text-white text-sm font-medium mb-1">2026.02.15</div>
+                                <h3 class="text-white text-2xl font-bold">2월 28일까지 특별 가격</h3>
+                            </div>
+                        </div>
                         <div class="p-6">
-                            <div class="text-sm text-gray-500 mb-2">2026.02.15</div>
-                            <h3 class="text-xl font-bold text-gray-900 mb-3">2월 28일까지 특별 가격</h3>
                             <p class="text-gray-600 mb-4">얼리버드 등록 시 250만원 특별 할인 혜택을 제공합니다.</p>
-                            <a href="/news/promotion" class="text-[#fd6f22] font-bold hover:underline">
-                                자세히 보기 →
+                            <a href="/news/promotion" class="inline-flex items-center text-[#fd6f22] font-bold hover:underline">
+                                자세히 보기
+                                <i class="fas fa-arrow-right ml-2"></i>
                             </a>
                         </div>
                     </div>
                     
                     <!-- News Card 3: 기업홍보영상 샘플 -->
-                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow">
-                        <div class="h-48 bg-gradient-to-br from-[#ace3fc] to-[#093274]"></div>
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
+                        <div class="relative h-64 overflow-hidden bg-gradient-to-br from-[#093274] to-[#1a5cb8]">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <i class="fas fa-video text-white text-6xl opacity-20"></i>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <div class="text-white text-sm font-medium mb-1">2026.02.10</div>
+                                <h3 class="text-white text-2xl font-bold">13주 무결석자 혜택</h3>
+                            </div>
+                        </div>
                         <div class="p-6">
-                            <div class="text-sm text-gray-500 mb-2">2026.02.10</div>
-                            <h3 class="text-xl font-bold text-gray-900 mb-3">13주 무결석자 혜택 안내</h3>
                             <p class="text-gray-600 mb-4">13주 전 과정 무결석 시 기업홍보영상 제작 혜택을 제공합니다.</p>
-                            <a href="/news/corporate-video" class="text-[#fd6f22] font-bold hover:underline">
-                                샘플 영상 보기 →
+                            <a href="/news/corporate-video" class="inline-flex items-center text-[#fd6f22] font-bold hover:underline">
+                                샘플 영상 보기
+                                <i class="fas fa-arrow-right ml-2"></i>
                             </a>
                         </div>
                     </div>
