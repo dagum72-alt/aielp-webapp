@@ -914,15 +914,15 @@ app.get('/', (c) => {
                         </div>
                     </div>
                     
-                    <!-- News Card 3: 기업홍보영상 샘플 -->
+                    <!-- News Card 3: 기업홍보영상 샘플 (파스텔톤) -->
                     <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow group">
-                        <div class="relative h-64 overflow-hidden bg-gradient-to-br from-[#093274] to-[#1a5cb8]">
+                        <div class="relative h-64 overflow-hidden bg-gradient-to-br from-purple-100 to-purple-50">
                             <div class="absolute inset-0 flex items-center justify-center">
-                                <i class="fas fa-video text-white text-6xl opacity-20"></i>
+                                <i class="fas fa-video text-purple-400 text-6xl opacity-40"></i>
                             </div>
                             <div class="absolute bottom-4 left-4 right-4">
-                                <div class="text-white text-sm font-medium mb-1">2026.02.10</div>
-                                <h3 class="text-white text-2xl font-bold">13주 무결석자 혜택</h3>
+                                <div class="text-purple-700 text-sm font-medium mb-1">2026.02.10</div>
+                                <h3 class="text-gray-900 text-2xl font-bold">13주 무결석자 혜택</h3>
                             </div>
                         </div>
                         <div class="p-6">
@@ -951,7 +951,7 @@ app.get('/', (c) => {
                     <div>
                         <h4 class="font-bold mb-3">연락처</h4>
                         <p class="text-sm text-[#ace3fc]">
-                            상담문의: <strong class="text-[#fd6f22]">010-4608-5799</strong><br/>
+                            상담문의: <strong class="text-white">010-4608-5799</strong><br/>
                             이메일: hkaiedu@naver.com
                         </p>
                     </div>
@@ -962,7 +962,7 @@ app.get('/', (c) => {
                             남천빌딩 6층
                         </p>
                         <p class="text-sm text-[#ace3fc]">
-                            입금계좌: <strong class="text-[#fd6f22]">국민은행 114001-04-227840</strong><br/>
+                            입금계좌: <strong class="text-white">국민은행 114001-04-227840</strong><br/>
                             예금주: 정다금 (한국인공지능전문교육원)
                         </p>
                     </div>
