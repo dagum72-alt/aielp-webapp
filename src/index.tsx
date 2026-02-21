@@ -142,6 +142,157 @@ app.get('/api/admin/logout', (c) => {
 app.use('/admin', authMiddleware)
 app.route('/admin', adminRoutes)
 
+// 뉴스 상세 페이지: 강사진 소개 (TODO: 실제 이미지 파일 업로드 필요)
+app.get('/news/instructors', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AIELP 제2기 강사진 소개</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+        <style>body { font-family: 'Noto Sans KR', sans-serif; }</style>
+    </head>
+    <body class="bg-gray-50">
+        <div class="max-w-5xl mx-auto px-4 py-12">
+            <div class="mb-8">
+                <a href="/" class="text-[#fd6f22] hover:underline">← 메인으로 돌아가기</a>
+            </div>
+            <h1 class="text-4xl font-black text-gray-900 mb-6">AIELP 제2기 강사진 소개</h1>
+            <div class="bg-white p-8 rounded-xl shadow-lg mb-6">
+                <p class="text-gray-600 mb-4">AI Executive Leadership Program 제2기 전문 강사진을 소개합니다.</p>
+                <p class="text-sm text-gray-500">📌 강사진 카드뉴스 이미지가 업로드되면 이곳에 표시됩니다.</p>
+            </div>
+            <div class="bg-blue-50 border-l-4 border-[#093274] p-6 rounded-lg">
+                <p class="text-gray-700">
+                    <i class="fas fa-info-circle text-[#093274] mr-2"></i>
+                    문의: 010-4608-5799 | hkaiedu@naver.com
+                </p>
+            </div>
+        </div>
+    </body>
+    </html>
+  `)
+})
+
+// 뉴스 상세 페이지: 프로모션 혜택 (TODO: 실제 이미지 파일 업로드 필요)
+app.get('/news/promotion', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>2월 28일까지 특별 가격</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+        <style>body { font-family: 'Noto Sans KR', sans-serif; }</style>
+    </head>
+    <body class="bg-gray-50">
+        <div class="max-w-5xl mx-auto px-4 py-12">
+            <div class="mb-8">
+                <a href="/" class="text-[#fd6f22] hover:underline">← 메인으로 돌아가기</a>
+            </div>
+            <h1 class="text-4xl font-black text-gray-900 mb-6">2월 28일까지 특별 가격</h1>
+            <div class="bg-white p-8 rounded-xl shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">얼리버드 특별 할인</h2>
+                <p class="text-gray-700 mb-4">
+                    AIELP 제2기 등록 시 2월 28일까지 특별 가격을 제공합니다.
+                </p>
+                <div class="grid md:grid-cols-2 gap-6 my-6">
+                    <div class="bg-gradient-to-br from-[#fd6f22] to-orange-400 p-6 rounded-lg text-white">
+                        <div class="text-sm mb-2">SPECIAL PRICE</div>
+                        <div class="text-4xl font-black mb-2">250만원</div>
+                        <div class="text-sm">정상가 280만원 → 30만원 할인</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-[#093274] to-blue-600 p-6 rounded-lg text-white">
+                        <div class="text-sm mb-2">EARLY BIRD</div>
+                        <div class="text-4xl font-black mb-2">220만원</div>
+                        <div class="text-sm">선착순 10명 한정 (60만원 할인)</div>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-500 mt-4">📌 프로모션 상세 이미지가 업로드되면 이곳에 표시됩니다.</p>
+            </div>
+            <div class="bg-yellow-50 border-l-4 border-[#fd6f22] p-6 rounded-lg mb-6">
+                <h3 class="font-bold text-gray-900 mb-2">혜택 안내</h3>
+                <ul class="text-gray-700 space-y-2">
+                    <li>✓ 13주 전체 과정 수강</li>
+                    <li>✓ 1:1 맞춤 AI 전략 컨설팅</li>
+                    <li>✓ AI 업무 에이전트 제공</li>
+                    <li>✓ 13주 무결석 시 기업홍보영상 제작</li>
+                </ul>
+            </div>
+            <div class="text-center">
+                <a href="/apply?type=special_early" class="inline-block px-10 py-4 bg-[#fd6f22] text-white font-bold rounded-lg hover:opacity-90 transition">
+                    지금 바로 지원하기 →
+                </a>
+            </div>
+        </div>
+    </body>
+    </html>
+  `)
+})
+
+// 뉴스 상세 페이지: 기업홍보영상 샘플
+app.get('/news/corporate-video', (c) => {
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>기업홍보영상 샘플</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+        <style>body { font-family: 'Noto Sans KR', sans-serif; }</style>
+    </head>
+    <body class="bg-gray-50">
+        <div class="max-w-5xl mx-auto px-4 py-12">
+            <div class="mb-8">
+                <a href="/" class="text-[#fd6f22] hover:underline">← 메인으로 돌아가기</a>
+            </div>
+            <h1 class="text-4xl font-black text-gray-900 mb-6">13주 무결석자 혜택: 기업홍보영상</h1>
+            <div class="bg-white p-8 rounded-xl shadow-lg mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-4">기업홍보영상 제작 샘플</h2>
+                <p class="text-gray-700 mb-6">
+                    AIELP 13주 전 과정을 무결석으로 수료하시면 귀사의 기업홍보영상을 제작해드립니다.
+                </p>
+                
+                <!-- YouTube Video Embed -->
+                <div class="relative mb-6" style="padding-bottom: 56.25%; height: 0;">
+                    <iframe 
+                        src="https://www.youtube.com/embed/PmKVbepjZDM" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen
+                        class="absolute top-0 left-0 w-full h-full rounded-lg shadow-lg"
+                    ></iframe>
+                </div>
+                
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <h3 class="font-bold text-gray-900 mb-3">영상 제작 혜택 안내</h3>
+                    <ul class="text-gray-700 space-y-2 text-sm">
+                        <li>✓ 13주 무결석 수료 시 제공</li>
+                        <li>✓ 기업 소개 및 비전 담은 2-3분 영상</li>
+                        <li>✓ 전문 촬영팀의 고품질 제작</li>
+                        <li>✓ 홈페이지, SNS 등 다목적 활용 가능</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-lg">
+                <p class="text-gray-700">
+                    <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                    <strong>조건:</strong> AIELP 13주 전 과정 무결석 수료
+                </p>
+            </div>
+        </div>
+    </body>
+    </html>
+  `)
+})
+
 // 메인 랜딩 페이지
 app.get('/', (c) => {
   return c.html(`
@@ -216,19 +367,19 @@ app.get('/', (c) => {
         <!-- Hero Section -->
         <section class="gradient-bg hero-pattern relative overflow-hidden mt-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-                <div class="text-center text-white">
+                <div class="text-center">
                     <div class="mb-6">
                         <span class="inline-block px-6 py-2 bg-[#ace3fc] text-[#093274] font-bold rounded-full text-sm">
                             제1기 전략 리더 선발 중
                         </span>
                     </div>
-                    <h1 class="text-5xl lg:text-7xl font-black mb-6 leading-tight">
+                    <h1 class="text-5xl lg:text-7xl font-black mb-6 leading-tight" style="color: #2E3D86;">
                         AI를 아는 리더와<br/>모르는 리더의 격차는
                     </h1>
                     <p class="text-3xl lg:text-4xl font-bold mb-8 text-[#fd6f22]">
                         3년 뒤 기업의 격차가 됩니다
                     </p>
-                    <p class="text-xl lg:text-2xl mb-12 font-light max-w-3xl mx-auto leading-relaxed">
+                    <p class="text-xl lg:text-2xl mb-12 font-light max-w-3xl mx-auto leading-relaxed" style="color: #2E3D86;">
                         AIELP는 AI를 '도구'로 배우는 과정이 아니라<br/>
                         AI를 '<span class="font-bold text-[#fd6f22]">경영 무기</span>'로 설계하는 최고위 전략 과정입니다
                     </p>
@@ -237,7 +388,7 @@ app.get('/', (c) => {
                     <div class="max-w-4xl mx-auto mb-12">
                         <div class="relative" style="padding-bottom: 56.25%; height: 0;">
                             <iframe 
-                                src="https://www.youtube.com/embed/0INo8petUJw" 
+                                src="https://www.youtube.com/embed/PmKVbepjZDM" 
                                 frameborder="0" 
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                                 allowfullscreen
@@ -454,350 +605,32 @@ app.get('/', (c) => {
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
                     <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mb-4">
-                        13주 전략 커리큘럼
+                        AIELP 강의 계획표
                     </h2>
                     <p class="text-xl text-gray-600">
-                        이론이 아닌 실행, 강의가 아닌 설계 중심
+                        13주 실전 중심 전략 교육 과정
                     </p>
                 </div>
                 
-                <div class="space-y-6">
-                    <!-- Week 1 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-[#fd6f22]">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">1주차</div>
-                                <div class="text-sm text-gray-500 mt-1">오리엔테이션</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">AI 경영 패러다임의 전환</h3>
-                                <p class="text-gray-700 mb-4">
-                                    AI 시대의 경영 전략 이해와 리더의 역할 재정의. CEO가 직접 이해하고 실행해야 할 AI 전략의 핵심 요소를 파악합니다.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 김철수 CEO (AI기업 대표)</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: AI 경영 전략 체크리스트</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Curriculum Images -->
+                <div class="space-y-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <img src="/static/images/curriculum_page1.png" alt="AIELP 강의 계획표 1-5주차" class="w-full rounded-lg">
                     </div>
-
-                    <!-- Week 2 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-purple-500">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">2주차</div>
-                                <div class="text-sm text-gray-500 mt-1">전략 수립</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">AI 비즈니스 모델 설계</h3>
-                                <p class="text-gray-700 mb-4">
-                                    우리 기업에 적합한 AI 비즈니스 모델 도출 및 수익화 전략 수립. ROI 계산 방법론과 단계별 실행 계획 작성법을 학습합니다.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 이영희 교수 (전략경영 전문)</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: AI 비즈니스 모델 캔버스</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <img src="/static/images/curriculum_page2.png" alt="AIELP 강의 계획표 6-13주차" class="w-full rounded-lg">
                     </div>
-
-                    <!-- Week 3 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-blue-500">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">3주차</div>
-                                <div class="text-sm text-gray-500 mt-1">실무 도구</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">GPT-4 & Claude 실전 활용</h3>
-                                <p class="text-gray-700 mb-4">
-                                    AI 언어 모델의 실무 활용법: 프롬프트 엔지니어링, 업무 자동화, 의사결정 지원. 경영진이 직접 사용할 수 있는 AI 워크플로우 구축.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 박민수 AI 전문가</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: 맞춤형 프롬프트 라이브러리</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Week 4 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-indigo-500">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">4주차</div>
-                                <div class="text-sm text-gray-500 mt-1">에이전트</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">AI 에이전트 설계 워크샵</h3>
-                                <p class="text-gray-700 mb-4">
-                                    노코드/로우코드 도구를 활용한 AI 에이전트 구축. 실무에 바로 적용 가능한 자동화 시스템 설계 및 프로토타입 제작.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 정다금 CTO</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: AI 에이전트 프로토타입</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Week 5 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-green-500">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">5주차</div>
-                                <div class="text-sm text-gray-500 mt-1">데이터 전략</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">AI를 위한 데이터 전략</h3>
-                                <p class="text-gray-700 mb-4">
-                                    데이터 수집, 정제, 활용 전략. AI 시스템 구축을 위한 데이터 인프라 설계와 데이터 거버넌스 체계 수립.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 최동욱 데이터 과학자</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: 데이터 전략 로드맵</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Week 6 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-yellow-500">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">6주차</div>
-                                <div class="text-sm text-gray-500 mt-1">개발 협업</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">개발자와의 효과적 협업</h3>
-                                <p class="text-gray-700 mb-4">
-                                    기술 커뮤니케이션 방법론. 개발자에게 효과적으로 요구사항을 전달하고, 기술적 의사결정에 참여하는 방법.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 강호동 테크 리더</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: 기술 요구사항 정의서</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Week 7 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-red-500">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">7주차</div>
-                                <div class="text-sm text-gray-500 mt-1">외주 관리</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">AI 프로젝트 외주 관리</h3>
-                                <p class="text-gray-700 mb-4">
-                                    외주 업체 선정, 계약, 프로젝트 관리. RFP 작성법, 기술 검증 방법, 납품물 평가 기준 수립.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 유재석 PM 전문가</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: RFP 템플릿 & 체크리스트</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Week 8 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-pink-500">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">8주차</div>
-                                <div class="text-sm text-gray-500 mt-1">조직 변화</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">AI 도입을 위한 조직 변화 관리</h3>
-                                <p class="text-gray-700 mb-4">
-                                    조직 문화 혁신과 구성원 교육 전략. AI 도입에 대한 저항 관리와 성공적인 변화 관리 방법론.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 신동엽 조직 컨설턴트</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: 변화 관리 계획서</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Week 9 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-teal-500">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">9주차</div>
-                                <div class="text-sm text-gray-500 mt-1">법률·윤리</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">AI 법률·윤리·규제 대응</h3>
-                                <p class="text-gray-700 mb-4">
-                                    AI 관련 법률 이슈, 개인정보 보호, 저작권, 책임 소재. 윤리적 AI 사용 가이드라인 수립.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 김영란 변호사</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: AI 윤리 가이드라인</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Week 10 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-orange-500">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">10주차</div>
-                                <div class="text-sm text-gray-500 mt-1">성과 측정</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">AI 프로젝트 성과 측정과 ROI</h3>
-                                <p class="text-gray-700 mb-4">
-                                    정량적·정성적 성과 지표 설계. AI 투자 대비 효과 측정 방법론과 지속적 개선 체계 구축.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 이경규 CFO</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: 성과 측정 대시보드</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Week 11 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-purple-600">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">11주차</div>
-                                <div class="text-sm text-gray-500 mt-1">종합 설계</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">AI 전략 실행 설계서 작성</h3>
-                                <p class="text-gray-700 mb-4">
-                                    13주간 학습한 내용을 종합하여 우리 조직의 AI 전략 실행 설계서 작성. 1:1 멘토링 진행.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 전 강사진 1:1 멘토링</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: AI 전략 실행 설계서 (1차)</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Week 12 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-blue-600">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">12주차</div>
-                                <div class="text-sm text-gray-500 mt-1">발표·피드백</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">전략 발표 및 동료 피드백</h3>
-                                <p class="text-gray-700 mb-4">
-                                    각자의 AI 전략 실행 설계서 발표. 동료 리더들과의 토론을 통한 전략 검증 및 개선.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 전 강사진 & 동료 리더</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: 발표 자료 & 피드백 리포트</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Week 13 -->
-                    <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow border-l-4 border-green-600">
-                        <div class="flex items-start gap-6">
-                            <div class="flex-shrink-0 w-24 text-center">
-                                <div class="text-3xl font-black text-[#093274]">13주차</div>
-                                <div class="text-sm text-gray-500 mt-1">수료·네트워킹</div>
-                            </div>
-                            <div class="flex-1">
-                                <h3 class="text-2xl font-bold text-gray-900 mb-3">최종 전략 확정 및 수료식</h3>
-                                <p class="text-gray-700 mb-4">
-                                    최종 AI 전략 실행 설계서 제출 및 수료. 동문 네트워크 형성과 지속적 성장 계획 수립.
-                                </p>
-                                <div class="flex flex-wrap gap-4 text-sm">
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-user-tie text-[#fd6f22]"></i>
-                                        <span class="text-gray-600">강사: 전 강사진 & 원장</span>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <i class="fas fa-file-alt text-[#093274]"></i>
-                                        <span class="text-gray-600">결과물: AI 전략 실행 설계서 (최종본) & 수료증</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <div class="bg-blue-50 border-l-4 border-[#093274] p-6 rounded-lg inline-block">
+                        <p class="text-gray-700 font-medium mb-2">
+                            <i class="fas fa-info-circle text-[#093274] mr-2"></i>
+                            <strong>매주 목요일</strong> 오후 2시 ~ 6시 (4시간)
+                        </p>
+                        <p class="text-gray-600 text-sm">
+                            총 13주, 52시간 + 1:1 멘토링 별도 진행
+                        </p>
                     </div>
                 </div>
             </div>
@@ -853,7 +686,28 @@ app.get('/', (c) => {
                 </div>
                 
                 <div class="grid md:grid-cols-4 gap-6 max-w-7xl mx-auto">
-                    <!-- 2월 28일 특별가 -->
+                    <!-- 얼리버드 220만원 -->
+                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-[#ace3fc]">
+                        <div class="text-sm text-[#ace3fc] font-bold mb-2">EARLY BIRD</div>
+                        <h3 class="text-2xl font-bold mb-4">얼리 전략 리더 등록</h3>
+                        <div class="text-4xl font-black mb-4">220<span class="text-2xl">만원</span></div>
+                        <p class="text-[#ace3fc] text-sm mb-6">선착순 10명 한정</p>
+                        <ul class="space-y-3 mb-8 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-[#fd6f22] mt-1"></i>
+                                <span>전체 혜택 동일 제공</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fas fa-check text-[#fd6f22] mt-1"></i>
+                                <span>전략 리더 인증 배지</span>
+                            </li>
+                        </ul>
+                        <a href="/apply?type=early_bird" class="block text-center px-6 py-3 bg-[#fd6f22] text-white font-bold rounded-lg hover:opacity-90 transition">
+                            지원하기
+                        </a>
+                    </div>
+                    
+                    <!-- 2월 28일 특별가 250만원 -->
                     <div class="bg-[#fd6f22] p-8 rounded-2xl border-4 border-yellow-300 transform scale-105 shadow-2xl relative">
                         <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-yellow-300 text-[#093274] px-4 py-1 rounded-full text-xs font-bold">
                             2/28까지 한정
@@ -881,28 +735,28 @@ app.get('/', (c) => {
                         </a>
                     </div>
                     
-                    <!-- 얼리버드 -->
+                    <!-- 법인 252만원 -->
                     <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-[#ace3fc]">
-                        <div class="text-sm text-[#ace3fc] font-bold mb-2">EARLY BIRD</div>
-                        <h3 class="text-2xl font-bold mb-4">얼리 전략 리더 등록</h3>
-                        <div class="text-4xl font-black mb-4">220<span class="text-2xl">만원</span></div>
-                        <p class="text-[#ace3fc] text-sm mb-6">선착순 10명 한정</p>
+                        <div class="text-sm text-[#ace3fc] font-bold mb-2">CORPORATE</div>
+                        <h3 class="text-2xl font-bold mb-4">법인 2인 이상 등록</h3>
+                        <div class="text-4xl font-black mb-4">252<span class="text-2xl">만원</span></div>
+                        <p class="text-[#ace3fc] text-sm mb-6">1인당 가격 (10% 할인)</p>
                         <ul class="space-y-3 mb-8 text-sm">
                             <li class="flex items-start gap-2">
                                 <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>전체 혜택 동일 제공</span>
+                                <span>조직 맞춤 컨설팅</span>
                             </li>
                             <li class="flex items-start gap-2">
                                 <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>전략 리더 인증 배지</span>
+                                <span>그룹 프로젝트 지원</span>
                             </li>
                         </ul>
-                        <a href="/apply?type=early_bird" class="block text-center px-6 py-3 bg-[#fd6f22] text-white font-bold rounded-lg hover:opacity-90 transition">
+                        <a href="/apply?type=corporate" class="block text-center px-6 py-3 bg-[#ace3fc] text-[#093274] font-bold rounded-lg hover:bg-white transition">
                             지원하기
                         </a>
                     </div>
                     
-                    <!-- 일반 -->
+                    <!-- 일반 280만원 -->
                     <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-[#ace3fc]">
                         <div class="text-sm text-[#ace3fc] font-bold mb-2">REGULAR</div>
                         <h3 class="text-2xl font-bold mb-4">일반 등록</h3>
@@ -922,25 +776,6 @@ app.get('/', (c) => {
                             지원하기
                         </a>
                     </div>
-                    
-                    <!-- 법인 -->
-                    <div class="bg-white/10 backdrop-blur-sm p-8 rounded-2xl border border-[#ace3fc]">
-                        <div class="text-sm text-[#ace3fc] font-bold mb-2">CORPORATE</div>
-                        <h3 class="text-2xl font-bold mb-4">법인 2인 이상 등록</h3>
-                        <div class="text-4xl font-black mb-4">252<span class="text-2xl">만원</span></div>
-                        <p class="text-[#ace3fc] text-sm mb-6">1인당 가격 (10% 할인)</p>
-                        <ul class="space-y-3 mb-8 text-sm">
-                            <li class="flex items-start gap-2">
-                                <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>조직 맞춤 컨설팅</span>
-                            </li>
-                            <li class="flex items-start gap-2">
-                                <i class="fas fa-check text-[#fd6f22] mt-1"></i>
-                                <span>그룹 프로젝트 지원</span>
-                            </li>
-                        </ul>
-                        <a href="/apply?type=corporate" class="block text-center px-6 py-3 bg-[#ace3fc] text-[#093274] font-bold rounded-lg hover:bg-white transition">
-                            지원하기
                         </a>
                     </div>
                 </div>
@@ -979,41 +814,41 @@ app.get('/', (c) => {
                 </div>
                 
                 <div class="grid md:grid-cols-3 gap-8">
-                    <!-- News Card 1 -->
+                    <!-- News Card 1: 강사진 소개 -->
                     <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow">
                         <div class="h-48 bg-gradient-to-br from-[#093274] to-[#ace3fc]"></div>
                         <div class="p-6">
-                            <div class="text-sm text-gray-500 mb-2">2026.02.15</div>
-                            <h3 class="text-xl font-bold text-gray-900 mb-3">AIELP 제1기 모집 시작</h3>
-                            <p class="text-gray-600 mb-4">AI Executive Leadership Program 제1기 전략 리더 선발이 시작되었습니다.</p>
-                            <a href="#apply" class="text-[#fd6f22] font-bold hover:underline">
+                            <div class="text-sm text-gray-500 mb-2">2026.02.10</div>
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">AIELP 제2기 강사진 소개</h3>
+                            <p class="text-gray-600 mb-4">AI Executive Leadership Program 제2기 전문 강사진을 소개합니다.</p>
+                            <a href="/news/instructors" class="text-[#fd6f22] font-bold hover:underline">
                                 자세히 보기 →
                             </a>
                         </div>
                     </div>
                     
-                    <!-- News Card 2 -->
+                    <!-- News Card 2: 프로모션 혜택 -->
                     <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow">
                         <div class="h-48 bg-gradient-to-br from-[#fd6f22] to-[#ace3fc]"></div>
                         <div class="p-6">
-                            <div class="text-sm text-gray-500 mb-2">2026.02.10</div>
+                            <div class="text-sm text-gray-500 mb-2">2026.02.15</div>
                             <h3 class="text-xl font-bold text-gray-900 mb-3">2월 28일까지 특별 가격</h3>
                             <p class="text-gray-600 mb-4">얼리버드 등록 시 250만원 특별 할인 혜택을 제공합니다.</p>
-                            <a href="#apply" class="text-[#fd6f22] font-bold hover:underline">
+                            <a href="/news/promotion" class="text-[#fd6f22] font-bold hover:underline">
                                 자세히 보기 →
                             </a>
                         </div>
                     </div>
                     
-                    <!-- News Card 3 -->
+                    <!-- News Card 3: 기업홍보영상 샘플 -->
                     <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow">
                         <div class="h-48 bg-gradient-to-br from-[#ace3fc] to-[#093274]"></div>
                         <div class="p-6">
-                            <div class="text-sm text-gray-500 mb-2">2026.02.05</div>
+                            <div class="text-sm text-gray-500 mb-2">2026.02.10</div>
                             <h3 class="text-xl font-bold text-gray-900 mb-3">13주 무결석자 혜택 안내</h3>
-                            <p class="text-gray-600 mb-4">13주 전 과정 무결석 시 특별 혜택을 제공합니다.</p>
-                            <a href="#apply" class="text-[#fd6f22] font-bold hover:underline">
-                                자세히 보기 →
+                            <p class="text-gray-600 mb-4">13주 전 과정 무결석 시 기업홍보영상 제작 혜택을 제공합니다.</p>
+                            <a href="/news/corporate-video" class="text-[#fd6f22] font-bold hover:underline">
+                                샘플 영상 보기 →
                             </a>
                         </div>
                     </div>
