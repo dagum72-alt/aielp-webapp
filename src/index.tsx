@@ -165,9 +165,8 @@ app.get('/news/instructors', (c) => {
                 <p class="text-gray-600 mb-6">AI Executive Leadership Program 2기 전문 강사진을 소개합니다.</p>
                 
                 <!-- 강사진 카드뉴스 이미지 -->
-                <div class="space-y-6">
-                    <img src="/static/images/instructors_1.png" alt="AIELP 2기 강사진 소개 1" class="w-full rounded-lg shadow-md">
-                    <img src="/static/images/instructors_2.png" alt="AIELP 2기 강사진 소개 2" class="w-full rounded-lg shadow-md">
+                <div>
+                    <img src="/static/images/instructors_1.png" alt="AIELP 2기 강사진 소개" class="w-full rounded-lg shadow-md">
                 </div>
             </div>
             <div class="bg-blue-50 border-l-4 border-[#093274] p-6 rounded-lg">
@@ -644,8 +643,7 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-8 h-8 md:w-12 md:h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm md:text-lg border-2 border-gray-300">3</div>
                                 <div>
                                     <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-2">개발자와 대화 가능</h3>
-                                    <p class="text-sm md:text-base text-gray-700">- AI 에이전트 구조 이해로<br/>
-                                    개발자·외주와 협업 가이드 작성 가능</p>
+                                    <p class="text-sm md:text-base text-gray-700">- AI 에이전트 구조 이해로 개발자·외주와 협업 가이드 작성 가능</p>
                                 </div>
                             </div>
                         </div>
@@ -655,8 +653,7 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-8 h-8 md:w-12 md:h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm md:text-lg border-2 border-gray-300">4</div>
                                 <div>
                                     <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-2">외주·대행 검증 능력</h3>
-                                    <p class="text-sm md:text-base text-gray-700">- AI 업체 제안서 분석, 비용 적정성 판단,<br/>
-                                    실행 가능성 평가 가능</p>
+                                    <p class="text-sm md:text-base text-gray-700">- AI 업체 제안서 분석, 비용 적정성 판단, 실행 가능성 평가 가능</p>
                                 </div>
                             </div>
                             
