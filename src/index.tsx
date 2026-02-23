@@ -386,7 +386,7 @@ app.get('/', (c) => {
                 <div class="text-center">
                     <div class="mb-6">
                         <span class="inline-block px-6 py-2 bg-[#ace3fc] text-[#093274] font-bold rounded-full text-sm">
-                            제1기 전략 리더 선발 중
+                            제2기 전략 리더 선발 중
                         </span>
                     </div>
                     <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black mb-4 sm:mb-6 leading-tight px-4" style="color: #2E3D86;">
@@ -396,8 +396,9 @@ app.get('/', (c) => {
                         3년 뒤 기업의 격차가 됩니다
                     </p>
                     <p class="text-base sm:text-lg lg:text-2xl mb-8 sm:mb-12 font-light max-w-3xl mx-auto leading-relaxed px-4" style="color: #2E3D86;">
-                        AIELP는 AI를 '도구'로 배우는 과정이 아니라<br class="hidden sm:inline"/>
-                        AI를 '<span class="font-bold text-[#fd6f22]">경영 무기</span>'로 설계하는 최고위 전략 과정입니다
+                        AIELP는 AI를 '도구'로 배우는 과정이 아니라<br/>
+                        AI를 '<span class="font-bold text-[#fd6f22]">경영 무기</span>'로 설계하는<br/>
+                        최고위 전략 과정입니다.
                     </p>
                     
                     <!-- YouTube Video Embed -->
@@ -485,7 +486,8 @@ app.get('/', (c) => {
                         왜 지금 AI 리더십인가?
                     </h2>
                     <p class="text-xl text-gray-600">
-                        경영 환경이 바뀌고 있습니다. 준비된 리더만이 살아남습니다.
+                        경영 환경이 바뀌고 있습니다.<br/>
+                        준비된 리더만이 살아남습니다.
                     </p>
                 </div>
                 
@@ -503,8 +505,10 @@ app.get('/', (c) => {
                         <div class="text-4xl mb-4">🎯</div>
                         <h3 class="text-2xl font-bold text-gray-900 mb-3">전략 없는 도입은 돈만 낭비</h3>
                         <p class="text-gray-700 leading-relaxed">
-                            AI 도구만 도입해도 될까요? <strong>절대 아닙니다.</strong>
-                            전략 설계 없이는 예산만 낭비하고 성과는 제로입니다.
+                            AI 도구만 도입해도 될까요?<br/>
+                            <strong>절대 아닙니다.</strong><br/>
+                            전략 설계 없이는 예산만 낭비하고<br/>
+                            성과는 제로입니다.
                         </p>
                     </div>
                     
@@ -512,7 +516,8 @@ app.get('/', (c) => {
                         <div class="text-4xl mb-4">💡</div>
                         <h3 class="text-2xl font-bold text-gray-900 mb-3">리더의 이해도가 전부</h3>
                         <p class="text-gray-700 leading-relaxed">
-                            개발자에게만 맡기면 안 됩니다. <strong>리더가 직접</strong> 전략을 설계하고
+                            개발자에게만 맡기면 안됩니다.<br/>
+                            리더가 직접 전략을 설계하고<br/>
                             의사결정해야 제대로 작동합니다.
                         </p>
                     </div>
@@ -528,7 +533,8 @@ app.get('/', (c) => {
                         누가 들어야 하는가?
                     </h2>
                     <p class="text-xl text-gray-600">
-                        AIELP는 의사결정권을 가진 리더를 위한 과정입니다
+                        AIELP는 의사결정권을 가진<br/>
+                        리더를 위한 과정입니다
                     </p>
                 </div>
                 
@@ -538,7 +544,7 @@ app.get('/', (c) => {
                             <i class="fas fa-crown text-3xl text-[#093274]"></i>
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 mb-2">기업 CEO 및 임원</h3>
-                        <p class="text-gray-600">조직 전체의 AI 전략을 설계하고 실행을 총괄하는 리더</p>
+                        <p class="text-gray-600">조직 전체의 AI 전략을 설계하고<br/>실행을 총괄하는 리더</p>
                     </div>
                     
                     <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow">
@@ -554,7 +560,7 @@ app.get('/', (c) => {
                             <i class="fas fa-building text-3xl text-[#093274]"></i>
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 mb-2">공공기관 기관장급</h3>
-                        <p class="text-gray-600">공공부문의 디지털 전환을 이끄는 의사결정자</p>
+                        <p class="text-gray-600">공공부문의 디지털 전환을<br/>이끄는 의사결정자</p>
                     </div>
                     
                     <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow">
@@ -562,7 +568,7 @@ app.get('/', (c) => {
                             <i class="fas fa-rocket text-3xl text-[#093274]"></i>
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 mb-2">AI 도입 준비 리더</h3>
-                        <p class="text-gray-600">조직에 AI를 도입하려는 구체적 계획이 있는 리더</p>
+                        <p class="text-gray-600">조직에 AI를 도입하려는<br/>구체적 계획이 있는 리더</p>
                     </div>
                     
                     <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow">
@@ -570,7 +576,7 @@ app.get('/', (c) => {
                             <i class="fas fa-users-cog text-3xl text-[#093274]"></i>
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 mb-2">개발팀 협업 리더</h3>
-                        <p class="text-gray-600">내부 개발자, 외주 업체와 협업해야 하는 의사결정자</p>
+                        <p class="text-gray-600">내부 개발자, 외주 업체와 협업해야 하는<br/>의사결정권자</p>
                     </div>
                     
                     <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition-shadow">
@@ -578,7 +584,7 @@ app.get('/', (c) => {
                             <i class="fas fa-chart-line text-3xl text-[#093274]"></i>
                         </div>
                         <h3 class="text-xl font-bold text-gray-900 mb-2">사업 확장 리더</h3>
-                        <p class="text-gray-600">AI 기반 신사업, 수익모델을 발굴하려는 리더</p>
+                        <p class="text-gray-600">AI 기반 신사업,<br/>수익모델을 발굴하려는 리더</p>
                     </div>
                 </div>
             </div>
@@ -600,52 +606,52 @@ app.get('/', (c) => {
                     <div class="grid md:grid-cols-2 gap-8">
                         <div class="space-y-6">
                             <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-[#093274] text-white rounded-full flex items-center justify-center font-bold text-lg">1</div>
+                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">1</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">AI 전략 설계 능력</h3>
-                                    <p class="text-gray-700">개인 AI 전략 로드맵 1부 완성, 우리 회사 AI 도입 실행 설계서 작성 가능</p>
+                                    <p class="text-gray-700">개인 AI 전략 로드맵 1부 완성,<br/>우리 회사 AI 도입 실행 설계서 작성 가능</p>
                                 </div>
                             </div>
                             
                             <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-[#093274] text-white rounded-full flex items-center justify-center font-bold text-lg">2</div>
+                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">2</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">AI 도입 판단 기준 확보</h3>
-                                    <p class="text-gray-700">어떤 AI를 언제, 어떻게 도입할지 명확한 판단 기준 확립</p>
+                                    <p class="text-gray-700">어떤 AI를 언제, 어떻게 도입할지<br/>명확한 판단 기준 확립</p>
                                 </div>
                             </div>
                             
                             <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-[#093274] text-white rounded-full flex items-center justify-center font-bold text-lg">3</div>
+                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">3</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">개발자와 대화 가능</h3>
-                                    <p class="text-gray-700">AI 에이전트 구조 이해, 개발자·외주와 협업 가이드 작성 가능</p>
+                                    <p class="text-gray-700">AI 에이전트 구조 이해,<br/>개발자·외주와 협업 가이드 작성 가능</p>
                                 </div>
                             </div>
                         </div>
                         
                         <div class="space-y-6">
                             <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-[#fd6f22] text-white rounded-full flex items-center justify-center font-bold text-lg">4</div>
+                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">4</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">외주·대행 검증 능력</h3>
-                                    <p class="text-gray-700">AI 업체 제안서 분석, 비용 적정성 판단, 실행 가능성 평가 가능</p>
+                                    <p class="text-gray-700">AI 업체 제안서 분석, 비용 적정성 판단,<br/>실행 가능성 평가 가능</p>
                                 </div>
                             </div>
                             
                             <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-[#fd6f22] text-white rounded-full flex items-center justify-center font-bold text-lg">5</div>
+                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">5</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">AI 기반 수익모델 발굴</h3>
-                                    <p class="text-gray-700">AI를 활용한 신규 비즈니스 모델 설계 및 실행 계획 수립</p>
+                                    <p class="text-gray-700">AI를 활용한 신규 비즈니스 모델 설계 및<br/>실행 계획 수립</p>
                                 </div>
                             </div>
                             
                             <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-[#fd6f22] text-white rounded-full flex items-center justify-center font-bold text-lg">6</div>
+                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">6</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">조직 적용 실행력</h3>
-                                    <p class="text-gray-700">조직 적용 실행 체크리스트 작성, 단계별 실행 전략 수립</p>
+                                    <p class="text-gray-700">조직 적용 실행 체크리스트 작성,<br/>단계별 실행 전략 수립</p>
                                 </div>
                             </div>
                         </div>
@@ -658,7 +664,7 @@ app.get('/', (c) => {
         <section class="py-20 bg-gray-50" id="curriculum">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
-                    <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mb-4">
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-gray-900 mb-4">
                         AIELP 1기 강의 계획표
                     </h2>
                     <p class="text-xl text-gray-600">
