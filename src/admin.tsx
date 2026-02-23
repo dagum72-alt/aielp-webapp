@@ -178,7 +178,9 @@ adminRoutes.get('/', (c) => {
             // 통계 로드
             async function loadStats() {
                 try {
+                    console.log('Loading stats...');
                     const response = await axios.get('/api/stats');
+                    console.log('Stats response:', response.data);
                     const stats = response.data;
                     
                     // 통계 카드 렌더링
@@ -221,6 +223,18 @@ adminRoutes.get('/', (c) => {
                     updateCharts(stats);
                 } catch (error) {
                     console.error('Error loading stats:', error);
+                    console.error('Error details:', error.response);
+                    const statsCards = document.getElementById('statsCards');
+                    statsCards.innerHTML = \`
+                        <div class="col-span-4 bg-red-100 p-6 rounded-xl shadow-md text-center">
+                            <i class="fas fa-exclamation-triangle text-red-600 text-3xl mb-2"></i>
+                            <p class="text-red-800 font-bold">통계 로드 실패</p>
+                            <p class="text-red-600 text-sm mt-2">\${error.message}</p>
+                            <button onclick="loadStats()" class="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                                다시 시도
+                            </button>
+                        </div>
+                    \`;
                 }
             }
             
@@ -305,11 +319,13 @@ adminRoutes.get('/', (c) => {
             // 지원자 목록 로드
             async function loadApplications(filters = {}) {
                 try {
+                    console.log('Loading applications with filters:', filters);
                     const params = new URLSearchParams();
                     if (filters.status) params.append('status', filters.status);
                     if (filters.leader_type) params.append('leader_type', filters.leader_type);
                     
                     const response = await axios.get(\`/api/applications?\${params}\`);
+                    console.log('Applications response:', response.data);
                     const applications = response.data;
                     
                     const table = document.getElementById('applicationsTable');
@@ -373,6 +389,20 @@ adminRoutes.get('/', (c) => {
                     \`).join('');
                 } catch (error) {
                     console.error('Error loading applications:', error);
+                    console.error('Error details:', error.response);
+                    const table = document.getElementById('applicationsTable');
+                    table.innerHTML = \`
+                        <tr>
+                            <td colspan="9" class="px-6 py-8 text-center">
+                                <i class="fas fa-exclamation-triangle text-red-600 text-3xl mb-2"></i>
+                                <p class="text-red-800 font-bold">지원자 목록 로드 실패</p>
+                                <p class="text-red-600 text-sm mt-2">\${error.message}</p>
+                                <button onclick="loadApplications()" class="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700">
+                                    다시 시도
+                                </button>
+                            </td>
+                        </tr>
+                    \`;
                 }
             }
             

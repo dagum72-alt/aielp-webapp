@@ -87,23 +87,34 @@ app.get('/admin/login', (c) => {
             const password = document.getElementById('password').value;
             const errorDiv = document.getElementById('errorMessage');
             
+            console.log('Submitting login:', { username, password });
+            errorDiv.classList.add('hidden');
+            
             try {
                 const response = await fetch('/api/admin/login', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ username, password })
+                    body: JSON.stringify({ username, password }),
+                    credentials: 'same-origin'  // 쿠키 전송 보장
                 });
                 
+                console.log('Response status:', response.status);
                 const result = await response.json();
+                console.log('Response data:', result);
                 
                 if (result.success) {
-                    window.location.href = '/admin';
+                    console.log('Login successful, redirecting...');
+                    // 짧은 딜레이 후 리다이렉트 (쿠키 설정 보장)
+                    setTimeout(() => {
+                        window.location.href = '/admin';
+                    }, 100);
                 } else {
                     errorDiv.textContent = result.message || '로그인 실패';
                     errorDiv.classList.remove('hidden');
                 }
             } catch (error) {
-                errorDiv.textContent = '서버 오류가 발생했습니다.';
+                console.error('Login error:', error);
+                errorDiv.textContent = '서버 오류가 발생했습니다: ' + error.message;
                 errorDiv.classList.remove('hidden');
             }
         });
@@ -117,29 +128,50 @@ app.get('/admin/login', (c) => {
 app.post('/api/admin/login', async (c) => {
   const { username, password } = await c.req.json()
   
+  console.log('Login attempt:', { username, password })
+  
   // 인증 확인 (ID: admin, PW: 8888)
   if (username === 'admin' && password === '8888') {
     setCookie(c, 'admin_session', 'authenticated', {
       path: '/',
       maxAge: 60 * 60 * 24, // 24시간
-      httpOnly: true,
-      secure: true,
-      sameSite: 'Strict'
+      httpOnly: false,  // JavaScript에서 접근 가능하도록 변경
+      secure: false,    // HTTP에서도 작동하도록 변경
+      sameSite: 'Lax'   // Strict에서 Lax로 변경
     })
+    console.log('Login successful, cookie set')
     return c.json({ success: true })
   }
   
+  console.log('Login failed')
   return c.json({ success: false, message: '아이디 또는 비밀번호가 올바르지 않습니다.' }, 401)
 })
 
 // 로그아웃
 app.get('/api/admin/logout', (c) => {
-  deleteCookie(c, 'admin_session')
+  deleteCookie(c, 'admin_session', { path: '/' })
   return c.redirect('/admin/login')
 })
 
-// 관리자 페이지 보호
-app.use('/admin', authMiddleware)
+// 관리자 페이지 보호 - /admin/login은 제외
+app.use('/admin/*', async (c, next) => {
+  // /admin/login은 인증 체크 제외
+  if (c.req.path === '/admin/login') {
+    await next()
+    return
+  }
+  
+  const session = getCookie(c, 'admin_session')
+  console.log('Auth check:', { path: c.req.path, session })
+  
+  if (session !== 'authenticated') {
+    console.log('Not authenticated, redirecting to login')
+    return c.redirect('/admin/login')
+  }
+  
+  await next()
+})
+
 app.route('/admin', adminRoutes)
 
 // 뉴스 상세 페이지: 강사진 소개 (TODO: 실제 이미지 파일 업로드 필요)
