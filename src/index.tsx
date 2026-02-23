@@ -30,6 +30,58 @@ app.use('/static/*', serveStatic({ root: './public' }))
 // 라우트 등록
 app.route('/apply', applyRoutes)
 
+// 로그인 API (미들웨어보다 먼저)
+app.post('/api/admin/login', async (c) => {
+  const { username, password } = await c.req.json()
+  
+  console.log('Login attempt:', { username, password })
+  
+  // 인증 확인 (ID: admin, PW: 8888)
+  if (username === 'admin' && password === '8888') {
+    setCookie(c, 'admin_session', 'authenticated', {
+      path: '/',
+      maxAge: 60 * 60 * 24, // 24시간
+      httpOnly: false,  // JavaScript에서 접근 가능하도록 변경
+      secure: false,    // HTTP에서도 작동하도록 변경
+      sameSite: 'Lax'   // Strict에서 Lax로 변경
+    })
+    console.log('Login successful, cookie set')
+    return c.json({ success: true })
+  }
+  
+  console.log('Login failed')
+  return c.json({ success: false, message: '아이디 또는 비밀번호가 올바르지 않습니다.' }, 401)
+})
+
+// 로그아웃 API
+app.get('/api/admin/logout', (c) => {
+  deleteCookie(c, 'admin_session', { path: '/' })
+  return c.redirect('/admin/login')
+})
+
+// 관리자 미들웨어: /admin으로 시작하는 모든 경로에 적용 (API 제외)
+app.use('/admin*', async (c, next) => {
+  const path = c.req.path
+  
+  // /admin/login은 인증 체크 제외
+  if (path === '/admin/login') {
+    console.log('Login page - no auth required')
+    await next()
+    return
+  }
+  
+  const session = getCookie(c, 'admin_session')
+  console.log('Auth middleware:', { path, session, hasSession: !!session })
+  
+  if (session !== 'authenticated') {
+    console.log('Not authenticated, redirecting to login')
+    return c.redirect('/admin/login')
+  }
+  
+  console.log('Authenticated, proceeding')
+  await next()
+})
+
 // 로그인 페이지 (인증 필요 없음)
 app.get('/admin/login', (c) => {
   return c.html(`
@@ -124,54 +176,7 @@ app.get('/admin/login', (c) => {
   `)
 })
 
-// 로그인 API
-app.post('/api/admin/login', async (c) => {
-  const { username, password } = await c.req.json()
-  
-  console.log('Login attempt:', { username, password })
-  
-  // 인증 확인 (ID: admin, PW: 8888)
-  if (username === 'admin' && password === '8888') {
-    setCookie(c, 'admin_session', 'authenticated', {
-      path: '/',
-      maxAge: 60 * 60 * 24, // 24시간
-      httpOnly: false,  // JavaScript에서 접근 가능하도록 변경
-      secure: false,    // HTTP에서도 작동하도록 변경
-      sameSite: 'Lax'   // Strict에서 Lax로 변경
-    })
-    console.log('Login successful, cookie set')
-    return c.json({ success: true })
-  }
-  
-  console.log('Login failed')
-  return c.json({ success: false, message: '아이디 또는 비밀번호가 올바르지 않습니다.' }, 401)
-})
-
-// 로그아웃
-app.get('/api/admin/logout', (c) => {
-  deleteCookie(c, 'admin_session', { path: '/' })
-  return c.redirect('/admin/login')
-})
-
-// 관리자 페이지 보호 - /admin/login은 제외
-app.use('/admin/*', async (c, next) => {
-  // /admin/login은 인증 체크 제외
-  if (c.req.path === '/admin/login') {
-    await next()
-    return
-  }
-  
-  const session = getCookie(c, 'admin_session')
-  console.log('Auth check:', { path: c.req.path, session })
-  
-  if (session !== 'authenticated') {
-    console.log('Not authenticated, redirecting to login')
-    return c.redirect('/admin/login')
-  }
-  
-  await next()
-})
-
+// 관리자 라우트 등록
 app.route('/admin', adminRoutes)
 
 // 뉴스 상세 페이지: 강사진 소개 (TODO: 실제 이미지 파일 업로드 필요)
@@ -1066,7 +1071,7 @@ app.get('/', (c) => {
                         Copyright © 2026 All rights reserved.
                     </p>
                     <div class="mt-4 text-sm">
-                        <a href="/admin" class="text-[#ace3fc]/70 hover:text-white transition text-xs">
+                        <a href="/admin/login" class="text-[#ace3fc]/70 hover:text-white transition text-xs">
                             관리자
                         </a>
                     </div>

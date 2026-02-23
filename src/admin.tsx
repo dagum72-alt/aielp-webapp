@@ -1,10 +1,27 @@
 import { Hono } from 'hono'
+import { getCookie } from 'hono/cookie'
 
 type Bindings = {
   DB: D1Database;
 }
 
 const adminRoutes = new Hono<{ Bindings: Bindings }>()
+
+// 인증 미들웨어 추가
+adminRoutes.use('*', async (c, next) => {
+  const session = getCookie(c, 'admin_session')
+  const path = c.req.path
+  
+  console.log('Admin auth middleware:', { path, session, hasSession: !!session })
+  
+  if (session !== 'authenticated') {
+    console.log('Admin: Not authenticated, redirecting to login')
+    return c.redirect('/admin/login')
+  }
+  
+  console.log('Admin: Authenticated, proceeding')
+  await next()
+})
 
 // 관리자 대시보드 메인
 adminRoutes.get('/', (c) => {
