@@ -160,7 +160,7 @@ app.get('/news/instructors', (c) => {
             <div class="mb-8">
                 <a href="/" class="text-[#fd6f22] hover:underline">← 메인으로 돌아가기</a>
             </div>
-            <h1 class="text-4xl font-black text-gray-900 mb-6">AIELP 2기 강사진 소개</h1>
+            <h1 class="text-2xl md:text-3xl font-black text-gray-900 mb-6">AIELP 2기 강사진 소개</h1>
             <div class="bg-white p-8 rounded-xl shadow-lg mb-6">
                 <p class="text-gray-600 mb-6">AI Executive Leadership Program 2기 전문 강사진을 소개합니다.</p>
                 
@@ -199,7 +199,7 @@ app.get('/news/promotion', (c) => {
             <div class="mb-8">
                 <a href="/" class="text-[#fd6f22] hover:underline">← 메인으로 돌아가기</a>
             </div>
-            <h1 class="text-4xl font-black text-gray-900 mb-6">2월 28일까지 특별 가격</h1>
+            <h1 class="text-2xl md:text-3xl font-black text-gray-900 mb-6">2월 28일까지 특별 가격</h1>
             <div class="bg-white p-8 rounded-xl shadow-lg mb-6">
                 <h2 class="text-2xl font-bold text-gray-900 mb-4">얼리버드 특별 할인</h2>
                 <p class="text-gray-700 mb-4">
@@ -262,7 +262,7 @@ app.get('/news/corporate-video', (c) => {
             <div class="mb-8">
                 <a href="/" class="text-[#fd6f22] hover:underline">← 메인으로 돌아가기</a>
             </div>
-            <h1 class="text-4xl font-black text-gray-900 mb-6">13주 무결석자 혜택</h1>
+            <h1 class="text-2xl md:text-3xl font-black text-gray-900 mb-6">13주 무결석자 혜택</h1>
             <div class="bg-white p-8 rounded-xl shadow-lg mb-6">
                 <h2 class="text-2xl font-bold text-gray-900 mb-4">기업홍보영상 제작 샘플</h2>
                 <p class="text-gray-700 mb-6">
@@ -1029,7 +1029,8 @@ app.get('/', (c) => {
                         사업자등록번호: 884-67-00487
                     </p>
                     <p class="text-sm text-[#ace3fc] mt-2">
-                        Copyright © 2026 한국인공지능전문교육원 All rights reserved.
+                        한국인공지능전문교육원<br/>
+                        Copyright © 2026 All rights reserved.
                     </p>
                     <div class="mt-4 text-sm">
                         <a href="/admin" class="text-[#ace3fc]/70 hover:text-white transition text-xs">
