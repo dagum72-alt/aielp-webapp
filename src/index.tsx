@@ -12,8 +12,13 @@ type Bindings = {
 
 const app = new Hono<{ Bindings: Bindings }>()
 
-// CORS 설정
-app.use('/api/*', cors())
+// CORS 설정 - credentials 허용
+app.use('/api/*', cors({
+  origin: (origin) => origin,  // 모든 origin 허용 (개발용)
+  credentials: true,
+  allowMethods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowHeaders: ['Content-Type', 'Authorization'],
+}))
 
 // Auth middleware
 const authMiddleware = createMiddleware(async (c, next) => {

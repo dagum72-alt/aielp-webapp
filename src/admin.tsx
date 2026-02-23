@@ -190,6 +190,9 @@ adminRoutes.get('/', (c) => {
 
         <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
         <script>
+            // Axios 기본 설정 - 쿠키 자동 전송
+            axios.defaults.withCredentials = true;
+            
             let statusChart, leaderTypeChart;
             
             // 통계 로드
