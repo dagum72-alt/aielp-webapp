@@ -64,6 +64,80 @@ app.get('/api/admin/logout', (c) => {
   return c.redirect('/admin/login')
 })
 
+// 테스트 페이지: 관리자 API 테스트
+app.get('/admin/test', async (c) => {
+  const { env } = c
+  
+  // 데이터베이스 직접 조회
+  const total = await env.DB.prepare('SELECT COUNT(*) as count FROM applications').first()
+  const applications = await env.DB.prepare('SELECT * FROM applications LIMIT 5').all()
+  
+  return c.html(`
+    <!DOCTYPE html>
+    <html lang="ko">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>관리자 API 테스트</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    </head>
+    <body class="bg-gray-100 p-8">
+        <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow-lg">
+            <h1 class="text-3xl font-bold mb-6">관리자 API 테스트</h1>
+            
+            <div class="mb-6">
+                <h2 class="text-xl font-bold mb-2">데이터베이스 직접 조회:</h2>
+                <pre class="bg-gray-100 p-4 rounded">${JSON.stringify({ total, applications: applications.results }, null, 2)}</pre>
+            </div>
+            
+            <div class="mb-6">
+                <h2 class="text-xl font-bold mb-2">API 호출 테스트:</h2>
+                <button id="testStats" class="bg-blue-600 text-white px-4 py-2 rounded mr-2">통계 API 테스트</button>
+                <button id="testApps" class="bg-green-600 text-white px-4 py-2 rounded">지원자 API 테스트</button>
+                <div id="result" class="mt-4 bg-gray-100 p-4 rounded"></div>
+            </div>
+            
+            <div class="mb-6">
+                <h2 class="text-xl font-bold mb-2">쿠키 상태:</h2>
+                <pre id="cookies" class="bg-gray-100 p-4 rounded"></pre>
+            </div>
+            
+            <a href="/admin" class="text-blue-600 hover:underline">← 관리자 대시보드로 이동</a>
+        </div>
+        
+        <script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+        <script>
+            axios.defaults.withCredentials = true;
+            
+            document.getElementById('cookies').textContent = 'Cookies: ' + document.cookie;
+            
+            document.getElementById('testStats').onclick = async () => {
+                const result = document.getElementById('result');
+                try {
+                    result.textContent = 'Loading...';
+                    const response = await axios.get('/api/stats');
+                    result.textContent = JSON.stringify(response.data, null, 2);
+                } catch (error) {
+                    result.textContent = 'Error: ' + error.message + '\\n' + JSON.stringify(error.response?.data, null, 2);
+                }
+            };
+            
+            document.getElementById('testApps').onclick = async () => {
+                const result = document.getElementById('result');
+                try {
+                    result.textContent = 'Loading...';
+                    const response = await axios.get('/api/applications');
+                    result.textContent = JSON.stringify(response.data, null, 2);
+                } catch (error) {
+                    result.textContent = 'Error: ' + error.message + '\\n' + JSON.stringify(error.response?.data, null, 2);
+                }
+            };
+        </script>
+    </body>
+    </html>
+  `)
+})
+
 // 관리자 미들웨어: /admin으로 시작하는 모든 경로에 적용 (API 제외)
 app.use('/admin*', async (c, next) => {
   const path = c.req.path
