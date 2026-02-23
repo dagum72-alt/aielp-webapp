@@ -270,15 +270,32 @@ app.get('/news/corporate-video', (c) => {
                     AIELP 13주 전 과정을 무결석으로 수료하시면 귀사의 기업홍보영상을 제작해드립니다.
                 </p>
                 
-                <!-- YouTube Video Embed -->
-                <div class="relative mb-6" style="padding-bottom: 56.25%; height: 0;">
-                    <iframe 
-                        src="https://www.youtube.com/embed/PmKVbepjZDM" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen
-                        class="absolute top-0 left-0 w-full h-full rounded-lg shadow-lg"
-                    ></iframe>
+                <!-- YouTube Video Embed 1 -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">샘플 영상 1</h3>
+                    <div class="relative mb-6" style="padding-bottom: 56.25%; height: 0;">
+                        <iframe 
+                            src="https://www.youtube.com/embed/PmKVbepjZDM" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            class="absolute top-0 left-0 w-full h-full rounded-lg shadow-lg"
+                        ></iframe>
+                    </div>
+                </div>
+                
+                <!-- YouTube Video Embed 2 -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">샘플 영상 2</h3>
+                    <div class="relative mb-6" style="padding-bottom: 56.25%; height: 0;">
+                        <iframe 
+                            src="https://www.youtube.com/embed/_6GyA2I5Hp0" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen
+                            class="absolute top-0 left-0 w-full h-full rounded-lg shadow-lg"
+                        ></iframe>
+                    </div>
                 </div>
                 
                 <div class="bg-blue-50 p-6 rounded-lg">
@@ -482,12 +499,12 @@ app.get('/', (c) => {
         <section class="py-20 bg-white" id="intro">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
-                    <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mb-4">
+                    <h2 class="text-3xl lg:text-4xl font-black text-gray-900 mb-4">
                         왜 지금 AI 리더십인가?
                     </h2>
                     <p class="text-xl text-gray-600">
-                        경영 환경이 바뀌고 있습니다.<br/>
-                        준비된 리더만이 살아남습니다.
+                        경영 환경이 바뀌고 있습니다<br/>
+                        준비된 리더만이 살아남습니다
                     </p>
                 </div>
                 
@@ -529,7 +546,7 @@ app.get('/', (c) => {
         <section class="py-20 bg-gray-50" id="direction">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
-                    <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mb-4">
+                    <h2 class="text-3xl lg:text-4xl font-black text-gray-900 mb-4">
                         누가 들어야 하는가?
                     </h2>
                     <p class="text-xl text-gray-600">
@@ -594,7 +611,7 @@ app.get('/', (c) => {
         <section class="py-20 bg-white" id="gallery">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
-                    <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mb-4">
+                    <h2 class="text-3xl lg:text-4xl font-black text-gray-900 mb-4">
                         무엇이 달라지는가?
                     </h2>
                     <p class="text-xl text-gray-600">
@@ -692,10 +709,7 @@ app.get('/', (c) => {
                 <div class="mt-8 space-y-8">
                     <h3 class="text-3xl font-bold text-gray-900 text-center mb-6">AIELP 강사진</h3>
                     <div class="bg-white p-6 rounded-xl shadow-lg">
-                        <img src="/static/images/instructors_2.png" alt="AIELP 강사진 소개 2" class="w-full rounded-lg">
-                    </div>
-                    <div class="bg-white p-6 rounded-xl shadow-lg">
-                        <img src="/static/images/instructors_1.png" alt="AIELP 강사진 소개 1" class="w-full rounded-lg">
+                        <img src="/static/images/aielp_1st_instructors.png" alt="AIELP 1기 강사진" class="w-full rounded-lg">
                     </div>
                 </div>
                 
@@ -887,7 +901,7 @@ app.get('/', (c) => {
         <!-- CTA Section -->
         <section class="py-20 bg-gradient-to-r from-[#093274] to-[#1a5cb8] text-white">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 class="text-4xl lg:text-5xl font-black mb-6">
+                <h2 class="text-3xl lg:text-4xl font-black mb-6">
                     AI 시대,<br/>
                     준비된 리더가 되십시오
                 </h2>
@@ -897,7 +911,7 @@ app.get('/', (c) => {
                     기업의 미래를 설계하는 전략 과정입니다.
                 </p>
                 <a href="/apply" class="inline-block px-12 py-5 bg-[#fd6f22] text-white font-black text-xl rounded-lg hover:opacity-90 transition-all duration-300 shadow-2xl transform hover:scale-105">
-                    <i class="fas fa-edit mr-2"></i>전략 리더 지원서 작성하기
+                    <i class="fas fa-edit mr-2"></i>2기 전략 리더 지원하기
                 </a>
                 <div class="mt-8 text-sm text-[#ace3fc]">
                     <i class="fas fa-clock mr-2"></i>지원서 작성 시간: 약 5분
@@ -914,7 +928,7 @@ app.get('/', (c) => {
         <section class="py-20 bg-gray-50" id="news">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-16">
-                    <h2 class="text-4xl lg:text-5xl font-black text-gray-900 mb-4">
+                    <h2 class="text-3xl lg:text-4xl font-black text-gray-900 mb-4">
                         교육원 소식
                     </h2>
                     <p class="text-xl text-gray-600">
