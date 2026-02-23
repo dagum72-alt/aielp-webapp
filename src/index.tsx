@@ -416,7 +416,7 @@ app.get('/', (c) => {
                     
                     <div class="flex flex-col sm:flex-row gap-4 justify-center items-center px-4">
                         <a href="/apply" class="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-[#fd6f22] text-white font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-all duration-300 shadow-2xl transform hover:scale-105 text-center">
-                            <i class="fas fa-rocket mr-2"></i>전략 리더 지원하기
+                            <i class="fas fa-rocket mr-2"></i>2기 전략 리더 지원하기
                         </a>
                         <a href="#curriculum" class="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-transparent border-2 border-white text-white font-bold text-base sm:text-lg rounded-lg hover:bg-white hover:text-[#093274] transition-all duration-300 text-center">
                             커리큘럼 보기
@@ -609,7 +609,8 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">1</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">AI 전략 설계 능력</h3>
-                                    <p class="text-gray-700">개인 AI 전략 로드맵 1부 완성,<br/>우리 회사 AI 도입 실행 설계서 작성 가능</p>
+                                    <p class="text-gray-700">개인 AI 전략 로드맵 1부 완성,<br/>
+                                    우리 회사 AI 도입 실행 설계서 작성 가능</p>
                                 </div>
                             </div>
                             
@@ -617,7 +618,8 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">2</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">AI 도입 판단 기준 확보</h3>
-                                    <p class="text-gray-700">어떤 AI를 언제, 어떻게 도입할지<br/>명확한 판단 기준 확립</p>
+                                    <p class="text-gray-700">어떤 AI를 언제, 어떻게 도입할지<br/>
+                                    명확한 판단 기준 확립</p>
                                 </div>
                             </div>
                             
@@ -625,7 +627,8 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">3</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">개발자와 대화 가능</h3>
-                                    <p class="text-gray-700">AI 에이전트 구조 이해,<br/>개발자·외주와 협업 가이드 작성 가능</p>
+                                    <p class="text-gray-700">AI 에이전트 구조 이해,<br/>
+                                    개발자·외주와 협업 가이드 작성 가능</p>
                                 </div>
                             </div>
                         </div>
@@ -635,7 +638,8 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">4</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">외주·대행 검증 능력</h3>
-                                    <p class="text-gray-700">AI 업체 제안서 분석, 비용 적정성 판단,<br/>실행 가능성 평가 가능</p>
+                                    <p class="text-gray-700">AI 업체 제안서 분석, 비용 적정성 판단,<br/>
+                                    실행 가능성 평가 가능</p>
                                 </div>
                             </div>
                             
@@ -643,7 +647,8 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">5</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">AI 기반 수익모델 발굴</h3>
-                                    <p class="text-gray-700">AI를 활용한 신규 비즈니스 모델 설계 및<br/>실행 계획 수립</p>
+                                    <p class="text-gray-700">AI를 활용한 신규 비즈니스<br/>
+                                    모델 설계 및 실행 계획 수립</p>
                                 </div>
                             </div>
                             
@@ -651,7 +656,8 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">6</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">조직 적용 실행력</h3>
-                                    <p class="text-gray-700">조직 적용 실행 체크리스트 작성,<br/>단계별 실행 전략 수립</p>
+                                    <p class="text-gray-700">조직 적용 실행 체크리스트 작성,<br/>
+                                    단계별 실행 전략 수립</p>
                                 </div>
                             </div>
                         </div>
@@ -698,11 +704,9 @@ app.get('/', (c) => {
                 
                 <div class="mt-12 text-center">
                     <div class="bg-blue-50 border-l-4 border-[#093274] p-6 rounded-lg inline-block">
-                        <p class="text-gray-700 font-medium mb-2">
+                        <p class="text-gray-700 font-medium">
                             <i class="fas fa-info-circle text-[#093274] mr-2"></i>
-                            <strong>매주 수요일</strong> PM 6:00~9:00 (석식 제공)
-                        </p>
-                        <p class="text-gray-600 text-sm">
+                            매주 수요일 PM 6:00~9:00 (석식 제공)<br/>
                             12주 + 수료식 = 13주, 39시간 + 1:1 멘토링 별도 진행
                         </p>
                     </div>
@@ -884,17 +888,24 @@ app.get('/', (c) => {
         <section class="py-20 bg-gradient-to-r from-[#093274] to-[#1a5cb8] text-white">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                 <h2 class="text-4xl lg:text-5xl font-black mb-6">
-                    AI 시대, 준비된 리더가 되십시오
+                    AI 시대,<br/>
+                    준비된 리더가 되십시오
                 </h2>
                 <p class="text-xl mb-10 leading-relaxed">
-                    AIELP는 단순히 AI를 배우는 과정이 아닙니다.<br/>
+                    AIELP는<br/>
+                    단순히 AI를 배우는 과정이 아닙니다.<br/>
                     기업의 미래를 설계하는 전략 과정입니다.
                 </p>
                 <a href="/apply" class="inline-block px-12 py-5 bg-[#fd6f22] text-white font-black text-xl rounded-lg hover:opacity-90 transition-all duration-300 shadow-2xl transform hover:scale-105">
                     <i class="fas fa-edit mr-2"></i>전략 리더 지원서 작성하기
                 </a>
                 <div class="mt-8 text-sm text-[#ace3fc]">
-                    <i class="fas fa-clock mr-2"></i>지원서 작성 시간: 약 10분
+                    <i class="fas fa-clock mr-2"></i>지원서 작성 시간: 약 5분
+                </div>
+                <div class="mt-4">
+                    <a href="https://www.koreaaiedu.co.kr/" target="_blank" class="text-[#ace3fc] hover:text-white transition text-sm">
+                        <i class="fas fa-external-link-alt mr-1"></i>교육원 홈페이지
+                    </a>
                 </div>
             </div>
         </section>
@@ -984,20 +995,20 @@ app.get('/', (c) => {
                         </p>
                     </div>
                     <div>
-                        <h4 class="font-bold mb-3">연락처</h4>
+                        <h4 class="text-white font-bold mb-3 text-sm">연락처</h4>
                         <p class="text-sm text-[#ace3fc]">
-                            상담문의: <strong class="text-white">010-4608-5799</strong><br/>
+                            상담문의: 010-4608-5799<br/>
                             이메일: hkaiedu@naver.com
                         </p>
                     </div>
                     <div>
-                        <h4 class="font-bold mb-3">주소 및 입금 계좌</h4>
+                        <h4 class="text-white font-bold mb-3 text-sm">주소 및 입금 계좌</h4>
                         <p class="text-sm text-[#ace3fc] mb-3">
                             부산시 수영구 수영로 465<br/>
                             남천빌딩 6층
                         </p>
                         <p class="text-sm text-[#ace3fc]">
-                            입금계좌: <strong class="text-white">국민은행 114001-04-227840</strong><br/>
+                            입금계좌: 국민은행 114001-04-227840<br/>
                             예금주: 정다금 (한국인공지능전문교육원)
                         </p>
                     </div>
@@ -1010,9 +1021,6 @@ app.get('/', (c) => {
                         Copyright © 2026 한국인공지능전문교육원 All rights reserved.
                     </p>
                     <div class="mt-4 text-sm">
-                        <a href="https://www.koreaaiedu.co.kr/" target="_blank" class="text-[#ace3fc] hover:text-white transition mr-4">
-                            <i class="fas fa-external-link-alt mr-1"></i>교육원 홈페이지
-                        </a>
                         <a href="/admin" class="text-[#ace3fc]/70 hover:text-white transition text-xs">
                             관리자
                         </a>
