@@ -150,7 +150,7 @@ app.get('/news/instructors', (c) => {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>AIELP 제2기 강사진 소개</title>
+        <title>AIELP 2기 강사진 소개</title>
         <script src="https://cdn.tailwindcss.com"></script>
         <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
         <style>body { font-family: 'Noto Sans KR', sans-serif; }</style>
@@ -160,14 +160,14 @@ app.get('/news/instructors', (c) => {
             <div class="mb-8">
                 <a href="/" class="text-[#fd6f22] hover:underline">← 메인으로 돌아가기</a>
             </div>
-            <h1 class="text-4xl font-black text-gray-900 mb-6">AIELP 제2기 강사진 소개</h1>
+            <h1 class="text-4xl font-black text-gray-900 mb-6">AIELP 2기 강사진 소개</h1>
             <div class="bg-white p-8 rounded-xl shadow-lg mb-6">
-                <p class="text-gray-600 mb-6">AI Executive Leadership Program 제2기 전문 강사진을 소개합니다.</p>
+                <p class="text-gray-600 mb-6">AI Executive Leadership Program 2기 전문 강사진을 소개합니다.</p>
                 
                 <!-- 강사진 카드뉴스 이미지 -->
                 <div class="space-y-6">
-                    <img src="/static/images/instructors_1.png" alt="AIELP 제2기 강사진 소개 1" class="w-full rounded-lg shadow-md">
-                    <img src="/static/images/instructors_2.png" alt="AIELP 제2기 강사진 소개 2" class="w-full rounded-lg shadow-md">
+                    <img src="/static/images/instructors_1.png" alt="AIELP 2기 강사진 소개 1" class="w-full rounded-lg shadow-md">
+                    <img src="/static/images/instructors_2.png" alt="AIELP 2기 강사진 소개 2" class="w-full rounded-lg shadow-md">
                 </div>
             </div>
             <div class="bg-blue-50 border-l-4 border-[#093274] p-6 rounded-lg">
@@ -622,58 +622,58 @@ app.get('/', (c) => {
                 <div class="bg-gradient-to-br from-purple-50 to-indigo-50 p-12 rounded-3xl">
                     <div class="grid md:grid-cols-2 gap-8">
                         <div class="space-y-6">
-                            <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">1</div>
+                            <div class="flex items-start gap-3">
+                                <div class="flex-shrink-0 w-8 h-8 md:w-12 md:h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm md:text-lg border-2 border-gray-300">1</div>
                                 <div>
-                                    <h3 class="text-xl font-bold text-gray-900 mb-2">AI 전략 설계 능력</h3>
-                                    <p class="text-gray-700">- 개인 AI 전략 로드맵 1부 완성,<br/>
+                                    <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-2">AI 전략 설계 능력</h3>
+                                    <p class="text-sm md:text-base text-gray-700">- 개인 AI 전략 로드맵 1부 완성,<br/>
                                     우리 회사 AI 도입 실행 설계서 작성 가능</p>
                                 </div>
                             </div>
                             
-                            <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">2</div>
+                            <div class="flex items-start gap-3">
+                                <div class="flex-shrink-0 w-8 h-8 md:w-12 md:h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm md:text-lg border-2 border-gray-300">2</div>
                                 <div>
-                                    <h3 class="text-xl font-bold text-gray-900 mb-2">AI 도입 판단 기준 확보</h3>
-                                    <p class="text-gray-700">- 어떤 AI를 언제, 어떻게 도입할지<br/>
+                                    <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-2">AI 도입 판단 기준 확보</h3>
+                                    <p class="text-sm md:text-base text-gray-700">- 어떤 AI를 언제, 어떻게 도입할지<br/>
                                     명확한 판단 기준 확립</p>
                                 </div>
                             </div>
                             
-                            <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">3</div>
+                            <div class="flex items-start gap-3">
+                                <div class="flex-shrink-0 w-8 h-8 md:w-12 md:h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm md:text-lg border-2 border-gray-300">3</div>
                                 <div>
-                                    <h3 class="text-xl font-bold text-gray-900 mb-2">개발자와 대화 가능</h3>
-                                    <p class="text-gray-700">- AI 에이전트 구조 이해로<br/>
+                                    <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-2">개발자와 대화 가능</h3>
+                                    <p class="text-sm md:text-base text-gray-700">- AI 에이전트 구조 이해로<br/>
                                     개발자·외주와 협업 가이드 작성 가능</p>
                                 </div>
                             </div>
                         </div>
                         
                         <div class="space-y-6">
-                            <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">4</div>
+                            <div class="flex items-start gap-3">
+                                <div class="flex-shrink-0 w-8 h-8 md:w-12 md:h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm md:text-lg border-2 border-gray-300">4</div>
                                 <div>
-                                    <h3 class="text-xl font-bold text-gray-900 mb-2">외주·대행 검증 능력</h3>
-                                    <p class="text-gray-700">- AI 업체 제안서 분석, 비용 적정성 판단,<br/>
+                                    <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-2">외주·대행 검증 능력</h3>
+                                    <p class="text-sm md:text-base text-gray-700">- AI 업체 제안서 분석, 비용 적정성 판단,<br/>
                                     실행 가능성 평가 가능</p>
                                 </div>
                             </div>
                             
-                            <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">5</div>
+                            <div class="flex items-start gap-3">
+                                <div class="flex-shrink-0 w-8 h-8 md:w-12 md:h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm md:text-lg border-2 border-gray-300">5</div>
                                 <div>
-                                    <h3 class="text-xl font-bold text-gray-900 mb-2">AI 기반 수익모델 발굴</h3>
-                                    <p class="text-gray-700">- AI를 활용한 신규 비즈니스<br/>
+                                    <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-2">AI 기반 수익모델 발굴</h3>
+                                    <p class="text-sm md:text-base text-gray-700">- AI를 활용한 신규 비즈니스<br/>
                                     모델 설계 및 실행 계획 수립</p>
                                 </div>
                             </div>
                             
-                            <div class="flex items-start gap-4">
-                                <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">6</div>
+                            <div class="flex items-start gap-3">
+                                <div class="flex-shrink-0 w-8 h-8 md:w-12 md:h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-sm md:text-lg border-2 border-gray-300">6</div>
                                 <div>
-                                    <h3 class="text-xl font-bold text-gray-900 mb-2">조직 적용 실행력</h3>
-                                    <p class="text-gray-700">- 조직 적용 실행 체크리스트 작성,<br/>
+                                    <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-2">조직 적용 실행력</h3>
+                                    <p class="text-sm md:text-base text-gray-700">- 조직 적용 실행 체크리스트 작성,<br/>
                                     단계별 실행 전략 수립</p>
                                 </div>
                             </div>
@@ -944,11 +944,11 @@ app.get('/', (c) => {
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                             <div class="absolute bottom-4 left-4 right-4">
                                 <div class="text-white text-sm font-medium mb-1">2026.02.10</div>
-                                <h3 class="text-white text-2xl font-bold">AIELP 제2기 강사진 소개</h3>
+                                <h3 class="text-white text-2xl font-bold">AIELP 2기 강사진 소개</h3>
                             </div>
                         </div>
                         <div class="p-6">
-                            <p class="text-gray-600 mb-4">AI Executive Leadership Program 제2기 전문 강사진을 소개합니다.</p>
+                            <p class="text-gray-600 mb-4">AI Executive Leadership Program 2기 전문 강사진을 소개합니다.</p>
                             <a href="/news/instructors" class="inline-flex items-center text-[#fd6f22] font-bold hover:underline">
                                 자세히 보기 
                                 <i class="fas fa-arrow-right ml-2"></i>
