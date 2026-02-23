@@ -1173,4 +1173,88 @@ app.get('/api/stats', async (c) => {
   })
 })
 
+// API: 개별 지원자 삭제
+app.delete('/api/applications/:id', async (c) => {
+  const { env } = c
+  const id = c.req.param('id')
+  
+  try {
+    await env.DB.prepare('DELETE FROM applications WHERE id = ?').bind(id).run()
+    return c.json({ success: true, message: '지원자가 삭제되었습니다.' })
+  } catch (error) {
+    return c.json({ success: false, message: '삭제 중 오류가 발생했습니다.' }, 500)
+  }
+})
+
+// API: 전체 지원자 삭제 (연습용 데이터 초기화)
+app.delete('/api/applications', async (c) => {
+  const { env } = c
+  
+  try {
+    await env.DB.prepare('DELETE FROM applications').run()
+    return c.json({ success: true, message: '모든 지원자가 삭제되었습니다.' })
+  } catch (error) {
+    return c.json({ success: false, message: '삭제 중 오류가 발생했습니다.' }, 500)
+  }
+})
+
+// API: 구글 스프레드시트용 CSV 다운로드
+app.get('/api/applications/export/csv', async (c) => {
+  const { env } = c
+  
+  try {
+    const result = await env.DB.prepare('SELECT * FROM applications ORDER BY created_at DESC').all()
+    const applications = result.results
+    
+    // CSV 헤더
+    const headers = [
+      'ID', '이름', '이메일', '연락처', '회사', '직책', '매출규모', '직원수', '업종',
+      'AI도입단계', 'AI사용도구', '기술수준', '리더유형', '참여목적', '기대결과', 
+      '현재과제', '등록유형', '결제금액', '결제상태', '상태', 'CRM단계', '지원일시'
+    ]
+    
+    // CSV 데이터 변환
+    const rows = applications.map((app: any) => [
+      app.id,
+      app.name,
+      app.email,
+      app.phone,
+      app.company,
+      app.position,
+      app.revenue_scale || '',
+      app.employee_count || '',
+      app.industry || '',
+      app.ai_adoption_stage || '',
+      app.ai_tools_used ? JSON.parse(app.ai_tools_used).join('; ') : '',
+      app.technical_level || '',
+      app.leader_type,
+      app.participation_purpose,
+      app.expected_outcome,
+      app.specific_challenges || '',
+      app.registration_type,
+      app.payment_amount,
+      app.payment_status,
+      app.status,
+      app.crm_stage,
+      app.created_at
+    ])
+    
+    // CSV 생성 (따옴표로 감싸기)
+    const csvContent = [
+      headers.map(h => `"${h}"`).join(','),
+      ...rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+    ].join('\n')
+    
+    // UTF-8 BOM 추가 (엑셀에서 한글 깨짐 방지)
+    const bom = '\uFEFF'
+    
+    return c.text(bom + csvContent, 200, {
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Content-Disposition': `attachment; filename="AIELP_applicants_${new Date().toISOString().slice(0, 10)}.csv"`
+    })
+  } catch (error) {
+    return c.json({ success: false, message: 'CSV 생성 중 오류가 발생했습니다.' }, 500)
+  }
+})
+
 export default app

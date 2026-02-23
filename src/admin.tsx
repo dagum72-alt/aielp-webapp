@@ -107,10 +107,22 @@ adminRoutes.get('/', (c) => {
             <!-- 지원자 목록 -->
             <div class="bg-white rounded-xl shadow-md">
                 <div class="p-6 border-b border-gray-200">
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-2xl font-bold text-gray-900">지원자 목록</h2>
-                        <div class="text-sm text-gray-600">
-                            총 <span id="totalCount" class="font-bold text-purple-600">0</span>명
+                    <div class="flex items-center justify-between flex-wrap gap-4">
+                        <div>
+                            <h2 class="text-2xl font-bold text-gray-900">지원자 목록</h2>
+                            <div class="text-sm text-gray-600 mt-1">
+                                총 <span id="totalCount" class="font-bold text-purple-600">0</span>명
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <button id="exportCSV" class="px-4 py-2 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 transition flex items-center gap-2">
+                                <i class="fas fa-file-excel"></i>
+                                CSV 내보내기
+                            </button>
+                            <button id="deleteAllBtn" class="px-4 py-2 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition flex items-center gap-2">
+                                <i class="fas fa-trash-alt"></i>
+                                전체 삭제
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -348,9 +360,14 @@ adminRoutes.get('/', (c) => {
                             <td class="px-6 py-4 text-sm">\${statusLabels[app.status] || app.status}</td>
                             <td class="px-6 py-4 text-sm text-gray-600">\${new Date(app.created_at).toLocaleDateString('ko-KR')}</td>
                             <td class="px-6 py-4 text-sm">
-                                <button onclick="viewDetail(\${app.id})" class="text-purple-600 hover:text-purple-800 font-medium">
-                                    <i class="fas fa-eye mr-1"></i>상세
-                                </button>
+                                <div class="flex gap-2">
+                                    <button onclick="viewDetail(\${app.id})" class="text-purple-600 hover:text-purple-800 font-medium">
+                                        <i class="fas fa-eye mr-1"></i>상세
+                                    </button>
+                                    <button onclick="deleteApplicant(\${app.id}, '\${app.name}')" class="text-red-600 hover:text-red-800 font-medium">
+                                        <i class="fas fa-trash mr-1"></i>삭제
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     \`).join('');
@@ -450,6 +467,62 @@ adminRoutes.get('/', (c) => {
             function closeModal() {
                 document.getElementById('detailModal').classList.add('hidden');
             }
+            
+            // 개별 지원자 삭제
+            async function deleteApplicant(id, name) {
+                if (!confirm(\`정말로 "\${name}" 지원자를 삭제하시겠습니까?\n이 작업은 되돌릴 수 없습니다.\`)) {
+                    return;
+                }
+                
+                try {
+                    const response = await axios.delete(\`/api/applications/\${id}\`);
+                    
+                    if (response.data.success) {
+                        alert('지원자가 삭제되었습니다.');
+                        loadStats();
+                        loadApplications();
+                    } else {
+                        alert('삭제에 실패했습니다: ' + response.data.message);
+                    }
+                } catch (error) {
+                    console.error('Error deleting applicant:', error);
+                    alert('삭제 중 오류가 발생했습니다.');
+                }
+            }
+            
+            // 전체 지원자 삭제
+            document.getElementById('deleteAllBtn').addEventListener('click', async () => {
+                const confirmed = confirm('⚠️ 경고: 모든 지원자 데이터를 삭제하시겠습니까?\n\n이 작업은 되돌릴 수 없으며, 모든 지원자 정보가 영구적으로 삭제됩니다.\n\n계속하려면 "확인"을 클릭하세요.');
+                
+                if (!confirmed) return;
+                
+                const doubleConfirm = confirm('정말로 진행하시겠습니까?\n마지막 확인입니다.');
+                
+                if (!doubleConfirm) return;
+                
+                try {
+                    const response = await axios.delete('/api/applications');
+                    
+                    if (response.data.success) {
+                        alert('✅ 모든 지원자가 삭제되었습니다.');
+                        loadStats();
+                        loadApplications();
+                    } else {
+                        alert('❌ 삭제에 실패했습니다: ' + response.data.message);
+                    }
+                } catch (error) {
+                    console.error('Error deleting all applicants:', error);
+                    alert('❌ 삭제 중 오류가 발생했습니다.');
+                }
+            });
+            
+            // CSV 내보내기
+            document.getElementById('exportCSV').addEventListener('click', () => {
+                window.location.href = '/api/applications/export/csv';
+            });
+            
+            // 전역 함수로 노출
+            window.deleteApplicant = deleteApplicant;
             
             // 필터 적용
             document.getElementById('applyFilter').addEventListener('click', () => {
