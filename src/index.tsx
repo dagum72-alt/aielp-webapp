@@ -389,14 +389,14 @@ app.get('/', (c) => {
                             제1기 전략 리더 선발 중
                         </span>
                     </div>
-                    <h1 class="text-5xl lg:text-7xl font-black mb-6 leading-tight" style="color: #2E3D86;">
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black mb-4 sm:mb-6 leading-tight px-4" style="color: #2E3D86;">
                         AI를 아는 리더와<br/>모르는 리더의 격차는
                     </h1>
-                    <p class="text-3xl lg:text-4xl font-bold mb-8 text-[#fd6f22]">
+                    <p class="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6 sm:mb-8 text-[#fd6f22] px-4">
                         3년 뒤 기업의 격차가 됩니다
                     </p>
-                    <p class="text-xl lg:text-2xl mb-12 font-light max-w-3xl mx-auto leading-relaxed" style="color: #2E3D86;">
-                        AIELP는 AI를 '도구'로 배우는 과정이 아니라<br/>
+                    <p class="text-base sm:text-lg lg:text-2xl mb-8 sm:mb-12 font-light max-w-3xl mx-auto leading-relaxed px-4" style="color: #2E3D86;">
+                        AIELP는 AI를 '도구'로 배우는 과정이 아니라<br class="hidden sm:inline"/>
                         AI를 '<span class="font-bold text-[#fd6f22]">경영 무기</span>'로 설계하는 최고위 전략 과정입니다
                     </p>
                     
@@ -413,15 +413,15 @@ app.get('/', (c) => {
                         </div>
                     </div>
                     
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                        <a href="/apply" class="px-10 py-5 bg-[#fd6f22] text-white font-bold text-lg rounded-lg hover:opacity-90 transition-all duration-300 shadow-2xl transform hover:scale-105">
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center px-4">
+                        <a href="/apply" class="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-[#fd6f22] text-white font-bold text-base sm:text-lg rounded-lg hover:opacity-90 transition-all duration-300 shadow-2xl transform hover:scale-105 text-center">
                             <i class="fas fa-rocket mr-2"></i>전략 리더 지원하기
                         </a>
-                        <a href="#curriculum" class="px-10 py-5 bg-transparent border-2 border-white text-white font-bold text-lg rounded-lg hover:bg-white hover:text-[#093274] transition-all duration-300">
+                        <a href="#curriculum" class="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-transparent border-2 border-white text-white font-bold text-base sm:text-lg rounded-lg hover:bg-white hover:text-[#093274] transition-all duration-300 text-center">
                             커리큘럼 보기
                         </a>
                     </div>
-                    <div class="mt-8 flex items-center justify-center gap-8 text-sm">
+                    <div class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm px-4">
                         <div class="flex items-center gap-2">
                             <i class="fas fa-check-circle text-[#fd6f22]"></i>
                             <span>13주 집중 과정</span>
@@ -766,7 +766,7 @@ app.get('/', (c) => {
                             <img src="/static/images/pricing_background.png" alt="" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-br from-blue-600/80 to-purple-600/80"></div>
                         </div>
-                        <div class="relative p-8">
+                        <div class="relative p-6 sm:p-8">
                             <div class="text-xs text-blue-200 font-bold mb-2 tracking-wider">EARLY BIRD</div>
                             <h3 class="text-xl font-bold mb-3">얼리 전략 리더 등록</h3>
                             <div class="text-5xl font-black mb-3">220<span class="text-xl">만원</span></div>
@@ -788,7 +788,7 @@ app.get('/', (c) => {
                     </div>
                     
                     <!-- 2월 28일 특별가 250만원 -->
-                    <div class="relative overflow-hidden rounded-2xl shadow-2xl transform md:scale-110 z-10 group">
+                    <div class="relative overflow-hidden rounded-2xl shadow-2xl transform scale-100 md:scale-110 z-10 group">
                         <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-yellow-400 to-orange-400 text-gray-900 px-4 py-1 rounded-full text-xs font-bold shadow-lg z-20">
                             2/28까지 한정 ⭐
                         </div>
@@ -823,7 +823,7 @@ app.get('/', (c) => {
                             <img src="/static/images/pricing_background.png" alt="" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/80 to-blue-600/80"></div>
                         </div>
-                        <div class="relative p-8">
+                        <div class="relative p-6 sm:p-8">
                             <div class="text-xs text-blue-200 font-bold mb-2 tracking-wider">CORPORATE</div>
                             <h3 class="text-xl font-bold mb-3">법인 2인 이상 등록</h3>
                             <div class="text-5xl font-black mb-3">252<span class="text-xl">만원</span></div>
@@ -850,7 +850,7 @@ app.get('/', (c) => {
                             <img src="/static/images/pricing_background.png" alt="" class="w-full h-full object-cover">
                             <div class="absolute inset-0 bg-gradient-to-br from-purple-600/80 to-pink-600/80"></div>
                         </div>
-                        <div class="relative p-8">
+                        <div class="relative p-6 sm:p-8">
                             <div class="text-xs text-purple-200 font-bold mb-2 tracking-wider">REGULAR</div>
                             <h3 class="text-xl font-bold mb-3">일반 등록</h3>
                             <div class="text-5xl font-black mb-3">280<span class="text-xl">만원</span></div>
