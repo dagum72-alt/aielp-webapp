@@ -520,12 +520,12 @@ adminRoutes.get('/', (c) => {
             
             // 개별 지원자 삭제
             async function deleteApplicant(id, name) {
-                if (!confirm(\`정말로 "\${name}" 지원자를 삭제하시겠습니까?\n이 작업은 되돌릴 수 없습니다.\`)) {
+                if (!confirm('정말로 "' + name + '" 지원자를 삭제하시겠습니까?\\n이 작업은 되돌릴 수 없습니다.')) {
                     return;
                 }
                 
                 try {
-                    const response = await axios.delete(\`/api/applications/\${id}\`);
+                    const response = await axios.delete('/api/applications/' + id);
                     
                     if (response.data.success) {
                         alert('지원자가 삭제되었습니다.');
@@ -542,11 +542,11 @@ adminRoutes.get('/', (c) => {
             
             // 전체 지원자 삭제
             document.getElementById('deleteAllBtn').addEventListener('click', async () => {
-                const confirmed = confirm('⚠️ 경고: 모든 지원자 데이터를 삭제하시겠습니까?\n\n이 작업은 되돌릴 수 없으며, 모든 지원자 정보가 영구적으로 삭제됩니다.\n\n계속하려면 "확인"을 클릭하세요.');
+                const confirmed = confirm('경고: 모든 지원자 데이터를 삭제하시겠습니까?\\n\\n이 작업은 되돌릴 수 없으며, 모든 지원자 정보가 영구적으로 삭제됩니다.\\n\\n계속하려면 "확인"을 클릭하세요.');
                 
                 if (!confirmed) return;
                 
-                const doubleConfirm = confirm('정말로 진행하시겠습니까?\n마지막 확인입니다.');
+                const doubleConfirm = confirm('정말로 진행하시겠습니까?\\n마지막 확인입니다.');
                 
                 if (!doubleConfirm) return;
                 
@@ -554,15 +554,15 @@ adminRoutes.get('/', (c) => {
                     const response = await axios.delete('/api/applications');
                     
                     if (response.data.success) {
-                        alert('✅ 모든 지원자가 삭제되었습니다.');
+                        alert('모든 지원자가 삭제되었습니다.');
                         loadStats();
                         loadApplications();
                     } else {
-                        alert('❌ 삭제에 실패했습니다: ' + response.data.message);
+                        alert('삭제에 실패했습니다: ' + response.data.message);
                     }
                 } catch (error) {
                     console.error('Error deleting all applicants:', error);
-                    alert('❌ 삭제 중 오류가 발생했습니다.');
+                    alert('삭제 중 오류가 발생했습니다.');
                 }
             });
             
