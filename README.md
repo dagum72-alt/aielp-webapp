@@ -26,6 +26,9 @@
    - 차트 시각화 (Chart.js)
    - 지원자 목록 및 필터링
    - 지원자 상세 정보 모달
+   - **개별 지원자 삭제 기능** ✨ NEW
+   - **전체 지원자 삭제 (데이터 초기화)** ✨ NEW
+   - **CSV 내보내기 (구글 스프레드시트 연동)** ✨ NEW
 
 4. **데이터베이스 구조**
    - Applications: 지원자 정보 (기본 정보, 조직 정보, AI 현황, 리더 유형)
@@ -41,6 +44,7 @@
   - Query parameters: `?type=early_bird|regular|corporate|alumni_referral`
 
 #### 관리자 페이지
+- **로그인**: `/admin/login` - 관리자 인증 (ID: admin, PW: 8888)
 - **대시보드**: `/admin` - 지원자 관리, 통계, CRM
 
 #### API 엔드포인트
@@ -49,6 +53,9 @@
 - `GET /api/applications` - 지원자 목록 조회
   - Query: `?status=submitted&leader_type=direct_execution`
 - `GET /api/applications/:id` - 지원자 상세 조회
+- `DELETE /api/applications/:id` - 개별 지원자 삭제 ✨ NEW
+- `DELETE /api/applications` - 전체 지원자 삭제 ✨ NEW
+- `GET /api/applications/export/csv` - CSV 파일 다운로드 ✨ NEW
 - `GET /api/stats` - 통계 데이터 조회
 
 ## 공개 URL
@@ -59,8 +66,11 @@
 - **관리자 대시보드**: https://3000-i52iign63qmv51dy27z4j-5185f4aa.sandbox.novita.ai/admin
 
 ### 📱 테스트 계정
-- **샘플 지원자 데이터**: 3명 (김철수, 이영희, 박지성)
-- 관리자 대시보드에서 확인 가능
+- **관리자 계정**: 
+  - ID: `admin`
+  - PW: `8888`
+  - 이메일: dagum72@gmail.com
+- **샘플 지원자 데이터**: 연습용 데이터는 "전체 삭제" 버튼으로 초기화 가능
 
 ## 데이터 아키텍처
 
@@ -112,13 +122,21 @@
 
 ### 관리자
 
-1. **대시보드 접속**: `/admin`
+1. **대시보드 접속**: `/admin/login` (ID: admin, PW: 8888)
 2. **통계 확인**: 총 지원자, 상태별/유형별 분포
 3. **지원자 관리**:
    - 필터링: 상태, 리더 유형
    - 상세 보기: 클릭하여 전체 정보 확인
-   - 상태 업데이트 (수동)
+   - **개별 삭제**: 각 지원자 행의 "삭제" 버튼 클릭 ✨ NEW
+   - **전체 삭제**: 연습용 데이터 초기화 (2단계 확인) ✨ NEW
 4. **데이터 분석**: Chart.js로 시각화된 차트 확인
+5. **데이터 내보내기**: ✨ NEW
+   - **CSV 내보내기** 버튼 클릭
+   - 파일 다운로드: `AIELP_applicants_YYYY-MM-DD.csv`
+   - **구글 스프레드시트로 가져오기**:
+     - Google Drive → 파일 업로드 → 스프레드시트로 열기
+     - 또는 Google Sheets → 파일 → 가져오기 → CSV 선택
+   - 상세 가이드: [GOOGLE_SHEETS_GUIDE.md](./GOOGLE_SHEETS_GUIDE.md)
 
 ## 배포 상태
 
@@ -129,7 +147,8 @@
   - Frontend: TailwindCSS + Vanilla JS
   - Database: Cloudflare D1 (SQLite)
   - Charts: Chart.js
-- **마지막 업데이트**: 2026-02-19
+  - Export: CSV (UTF-8 BOM for Excel compatibility)
+- **마지막 업데이트**: 2026-02-23
 
 ## 개발 환경 설정
 
@@ -245,13 +264,16 @@ webapp/
 │   └── admin.tsx          # 관리자 대시보드
 ├── migrations/
 │   └── 0001_initial_schema.sql  # DB 스키마
-├── public/                # 정적 파일 (향후 확장)
+├── public/
+│   └── static/
+│       └── images/        # 이미지 파일
 ├── .wrangler/             # 로컬 D1 데이터베이스
 ├── ecosystem.config.cjs   # PM2 설정
 ├── wrangler.jsonc         # Cloudflare 설정
 ├── package.json           # 의존성 및 스크립트
 ├── seed.sql               # 테스트 데이터
-└── README.md              # 본 문서
+├── README.md              # 본 문서
+└── GOOGLE_SHEETS_GUIDE.md # 구글 스프레드시트 가이드 ✨ NEW
 ```
 
 ## 라이선스
