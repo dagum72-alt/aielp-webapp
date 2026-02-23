@@ -263,7 +263,7 @@ app.get('/news/corporate-video', (c) => {
             <div class="mb-8">
                 <a href="/" class="text-[#fd6f22] hover:underline">← 메인으로 돌아가기</a>
             </div>
-            <h1 class="text-4xl font-black text-gray-900 mb-6">13주 무결석자 혜택: 기업홍보영상</h1>
+            <h1 class="text-4xl font-black text-gray-900 mb-6">13주 무결석자 혜택</h1>
             <div class="bg-white p-8 rounded-xl shadow-lg mb-6">
                 <h2 class="text-2xl font-bold text-gray-900 mb-4">기업홍보영상 제작 샘플</h2>
                 <p class="text-gray-700 mb-6">
@@ -626,7 +626,7 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">1</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">AI 전략 설계 능력</h3>
-                                    <p class="text-gray-700">개인 AI 전략 로드맵 1부 완성,<br/>
+                                    <p class="text-gray-700">- 개인 AI 전략 로드맵 1부 완성,<br/>
                                     우리 회사 AI 도입 실행 설계서 작성 가능</p>
                                 </div>
                             </div>
@@ -635,7 +635,7 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">2</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">AI 도입 판단 기준 확보</h3>
-                                    <p class="text-gray-700">어떤 AI를 언제, 어떻게 도입할지<br/>
+                                    <p class="text-gray-700">- 어떤 AI를 언제, 어떻게 도입할지<br/>
                                     명확한 판단 기준 확립</p>
                                 </div>
                             </div>
@@ -644,7 +644,7 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">3</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">개발자와 대화 가능</h3>
-                                    <p class="text-gray-700">AI 에이전트 구조 이해,<br/>
+                                    <p class="text-gray-700">- AI 에이전트 구조 이해로<br/>
                                     개발자·외주와 협업 가이드 작성 가능</p>
                                 </div>
                             </div>
@@ -655,7 +655,7 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">4</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">외주·대행 검증 능력</h3>
-                                    <p class="text-gray-700">AI 업체 제안서 분석, 비용 적정성 판단,<br/>
+                                    <p class="text-gray-700">- AI 업체 제안서 분석, 비용 적정성 판단,<br/>
                                     실행 가능성 평가 가능</p>
                                 </div>
                             </div>
@@ -664,7 +664,7 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">5</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">AI 기반 수익모델 발굴</h3>
-                                    <p class="text-gray-700">AI를 활용한 신규 비즈니스<br/>
+                                    <p class="text-gray-700">- AI를 활용한 신규 비즈니스<br/>
                                     모델 설계 및 실행 계획 수립</p>
                                 </div>
                             </div>
@@ -673,7 +673,7 @@ app.get('/', (c) => {
                                 <div class="flex-shrink-0 w-12 h-12 bg-gray-100 text-gray-800 rounded-full flex items-center justify-center font-bold text-lg border-2 border-gray-300">6</div>
                                 <div>
                                     <h3 class="text-xl font-bold text-gray-900 mb-2">조직 적용 실행력</h3>
-                                    <p class="text-gray-700">조직 적용 실행 체크리스트 작성,<br/>
+                                    <p class="text-gray-700">- 조직 적용 실행 체크리스트 작성,<br/>
                                     단계별 실행 전략 수립</p>
                                 </div>
                             </div>
