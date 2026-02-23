@@ -460,7 +460,7 @@ app.get('/', (c) => {
         <section class="py-16 bg-white border-b-4 border-[#fd6f22]">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-8">
-                    <h2 class="text-3xl font-black mb-2" style="color: #093274;">AIELP 제2기 과정 안내</h2>
+                    <h2 class="text-3xl font-black mb-2" style="color: #093274;">AIELP 2기 과정 안내</h2>
                     <p class="text-gray-600">AI Executive Leadership Program</p>
                 </div>
                 <div class="grid md:grid-cols-3 gap-6">
@@ -470,6 +470,7 @@ app.get('/', (c) => {
                             <i class="fas fa-calendar-alt mr-2"></i>교육 일정
                         </div>
                         <div class="text-xl font-bold mb-2 text-gray-900">2026년 4월 15일 ~ 7월 22일</div>
+                        <div class="text-sm text-blue-600">(5월27일/6월3일/6월24일 휴강)</div>
                         <div class="text-sm text-blue-600">매주 수요일 PM 6:00~9:00</div>
                         <div class="text-sm text-blue-600">(석식 제공)</div>
                     </div>
