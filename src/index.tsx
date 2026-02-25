@@ -43,15 +43,23 @@ app.post('/api/admin/login', async (c) => {
   
   // 인증 확인 (ID: admin, PW: 8888)
   if (username === 'admin' && password === '8888') {
+    // 쿠키 설정 - PC와 모바일 모두 호환되도록
+    // sameSite: Lax로 유지 (None은 secure: true 필요)
     setCookie(c, 'admin_session', 'authenticated', {
       path: '/',
       maxAge: 60 * 60 * 24, // 24시간
-      httpOnly: false,  // JavaScript에서 접근 가능하도록 변경
-      secure: false,    // HTTP에서도 작동하도록 변경
-      sameSite: 'Lax'   // Strict에서 Lax로 변경
+      httpOnly: false,  // JavaScript에서 접근 가능
+      secure: false,    // HTTP에서도 작동
+      sameSite: 'Lax'   // Lax: 같은 도메인 내 GET 요청에서 쿠키 전송
     })
-    console.log('Login successful, cookie set')
-    return c.json({ success: true })
+    console.log('Login successful, cookie set with sameSite=Lax')
+    
+    // 쿠키가 설정되었음을 응답에 명시
+    return c.json({ 
+      success: true,
+      message: 'Login successful',
+      cookie_set: true
+    })
   }
   
   console.log('Login failed')
@@ -226,19 +234,29 @@ app.get('/admin/login', (c) => {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ username, password }),
-                    credentials: 'same-origin'  // 쿠키 전송 보장
+                    credentials: 'include'  // include로 변경하여 모든 쿠키 포함
                 });
                 
                 console.log('Response status:', response.status);
+                console.log('Response headers:', response.headers);
+                
                 const result = await response.json();
                 console.log('Response data:', result);
                 
                 if (result.success) {
-                    console.log('Login successful, redirecting...');
-                    // 짧은 딜레이 후 리다이렉트 (쿠키 설정 보장)
-                    setTimeout(() => {
-                        window.location.href = '/admin';
-                    }, 100);
+                    console.log('Login successful');
+                    
+                    // 쿠키가 설정되었는지 확인
+                    console.log('Current cookies:', document.cookie);
+                    
+                    // 쿠키 설정을 위한 충분한 대기 시간
+                    await new Promise(resolve => setTimeout(resolve, 300));
+                    
+                    console.log('Cookies after delay:', document.cookie);
+                    console.log('Redirecting to /admin...');
+                    
+                    // location.replace로 변경 (히스토리 남기지 않음)
+                    window.location.replace('/admin');
                 } else {
                     errorDiv.textContent = result.message || '로그인 실패';
                     errorDiv.classList.remove('hidden');
