@@ -43,16 +43,16 @@ app.post('/api/admin/login', async (c) => {
   
   // 인증 확인 (ID: admin, PW: 8888)
   if (username === 'admin' && password === '8888') {
-    // 쿠키 설정 - PC와 모바일 모두 호환되도록
-    // sameSite: Lax로 유지 (None은 secure: true 필요)
+    // 쿠키 설정 - HTTPS에서 secure: true 필수!
+    // PC 브라우저는 보안이 더 엄격해서 secure: true가 필요해요
     setCookie(c, 'admin_session', 'authenticated', {
       path: '/',
       maxAge: 60 * 60 * 24, // 24시간
       httpOnly: false,  // JavaScript에서 접근 가능
-      secure: false,    // HTTP에서도 작동
+      secure: true,     // HTTPS에서 secure: true로 변경! (PC 브라우저 필수)
       sameSite: 'Lax'   // Lax: 같은 도메인 내 GET 요청에서 쿠키 전송
     })
-    console.log('Login successful, cookie set with sameSite=Lax')
+    console.log('Login successful, cookie set with secure=true')
     
     // 쿠키가 설정되었음을 응답에 명시
     return c.json({ 
