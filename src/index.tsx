@@ -312,6 +312,14 @@ app.get('/news/instructors', (c) => {
                     <p class="text-gray-600 mb-4">
                         AIELP 2기 전체 강의 일정과 주제별 상세 내용을 확인하세요.
                     </p>
+                    
+                    <!-- 강의 계획표 이미지 -->
+                    <div class="mb-6 space-y-4">
+                        <img src="/static/images/aielp_2gi_schedule_1.png" alt="AIELP 2기 강의 계획표 1" class="w-full rounded-lg shadow-md border border-gray-200">
+                        <img src="/static/images/aielp_2gi_schedule_2.png" alt="AIELP 2기 강의 계획표 2" class="w-full rounded-lg shadow-md border border-gray-200">
+                    </div>
+                    
+                    <!-- PDF 다운로드 버튼 -->
                     <a href="/static/AIELP_2기_강의계획표.pdf" 
                        download="AIELP_2기_강의계획표.pdf"
                        class="inline-flex items-center px-6 py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90 shadow-lg"
