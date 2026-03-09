@@ -43,16 +43,14 @@ app.post('/api/admin/login', async (c) => {
   
   // 인증 확인 (ID: admin, PW: 8888)
   if (username === 'admin' && password === '8888') {
-    // 쿠키 설정 - HTTPS에서 secure: true 필수!
-    // PC 브라우저는 보안이 더 엄격해서 secure: true가 필요해요
+    // 쿠키 설정 - PC 브라우저 호환성을 위해 단순화
     setCookie(c, 'admin_session', 'authenticated', {
       path: '/',
       maxAge: 60 * 60 * 24, // 24시간
-      httpOnly: false,  // JavaScript에서 접근 가능
-      secure: true,     // HTTPS에서 secure: true로 변경! (PC 브라우저 필수)
-      sameSite: 'Lax'   // Lax: 같은 도메인 내 GET 요청에서 쿠키 전송
+      httpOnly: false,  // JavaScript에서 접근 가능하도록
+      sameSite: 'Lax'   // 보안과 호환성 균형
     })
-    console.log('Login successful, cookie set with secure=true')
+    console.log('Login successful, cookie set with httpOnly=false, sameSite=Lax')
     
     // 쿠키가 설정되었음을 응답에 명시
     return c.json({ 
@@ -226,7 +224,7 @@ app.get('/admin/login', (c) => {
             const password = document.getElementById('password').value;
             const errorDiv = document.getElementById('errorMessage');
             
-            console.log('Submitting login:', { username, password });
+            console.log('로그인 시도:', { username, password });
             errorDiv.classList.add('hidden');
             
             try {
@@ -237,35 +235,42 @@ app.get('/admin/login', (c) => {
                     credentials: 'include'
                 });
                 
-                console.log('Response status:', response.status);
+                console.log('응답 상태:', response.status);
                 
                 const result = await response.json();
-                console.log('Response data:', result);
+                console.log('응답 데이터:', result);
                 
                 if (result.success) {
-                    console.log('Login successful');
+                    console.log('✅ 로그인 성공!');
                     
-                    // PC 브라우저를 위해 JavaScript로 직접 쿠키 설정
-                    // 24시간 유효, 경로는 /, secure와 SameSite는 브라우저가 자동 처리
+                    // 방법 1: 세션 스토리지에 저장 (백업용)
+                    sessionStorage.setItem('admin_session', 'authenticated');
+                    console.log('세션 스토리지 저장 완료');
+                    
+                    // 방법 2: JavaScript로 쿠키 직접 설정 (24시간 유효)
                     const expires = new Date();
-                    expires.setTime(expires.getTime() + (24 * 60 * 60 * 1000)); // 24시간
+                    expires.setTime(expires.getTime() + (24 * 60 * 60 * 1000));
                     document.cookie = 'admin_session=authenticated; expires=' + expires.toUTCString() + '; path=/; SameSite=Lax';
+                    console.log('쿠키 설정 완료:', document.cookie);
                     
-                    console.log('Cookie manually set:', document.cookie);
+                    // 방법 3: 로컬 스토리지에도 저장 (추가 백업)
+                    localStorage.setItem('admin_logged_in', 'true');
+                    localStorage.setItem('admin_login_time', Date.now().toString());
                     
-                    // 쿠키 설정 확인을 위한 짧은 대기
-                    await new Promise(resolve => setTimeout(resolve, 100));
+                    console.log('모든 인증 정보 저장 완료!');
+                    console.log('3초 후 관리자 페이지로 이동합니다...');
                     
-                    console.log('Redirecting to /admin...');
+                    // 확실한 저장을 위해 약간의 대기 시간
+                    await new Promise(resolve => setTimeout(resolve, 500));
                     
                     // 리다이렉트
-                    window.location.replace('/admin');
+                    window.location.href = '/admin';
                 } else {
                     errorDiv.textContent = result.message || '로그인 실패';
                     errorDiv.classList.remove('hidden');
                 }
             } catch (error) {
-                console.error('Login error:', error);
+                console.error('로그인 에러:', error);
                 errorDiv.textContent = '서버 오류가 발생했습니다: ' + error.message;
                 errorDiv.classList.remove('hidden');
             }

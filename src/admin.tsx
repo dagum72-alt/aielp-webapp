@@ -9,18 +9,25 @@ const adminRoutes = new Hono<{ Bindings: Bindings }>()
 
 // 인증 미들웨어 추가
 adminRoutes.use('*', async (c, next) => {
-  const session = getCookie(c, 'admin_session')
+  const cookieSession = getCookie(c, 'admin_session')
   const path = c.req.path
   
-  console.log('Admin auth middleware:', { path, session, hasSession: !!session })
+  console.log('Admin auth middleware:', { 
+    path, 
+    cookieSession, 
+    hasCookie: !!cookieSession 
+  })
   
-  if (session !== 'authenticated') {
-    console.log('Admin: Not authenticated, redirecting to login')
-    return c.redirect('/admin/login')
+  // 쿠키에서 세션 확인
+  if (cookieSession === 'authenticated') {
+    console.log('Admin: Authenticated via cookie, proceeding')
+    await next()
+    return
   }
   
-  console.log('Admin: Authenticated, proceeding')
-  await next()
+  // 쿠키가 없으면 로그인 페이지로 리다이렉트
+  console.log('Admin: Not authenticated, redirecting to login')
+  return c.redirect('/admin/login')
 })
 
 // 관리자 대시보드 메인
