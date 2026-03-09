@@ -299,8 +299,26 @@ app.get('/news/instructors', (c) => {
                 <p class="text-gray-600 mb-6">AI Executive Leadership Program 2기 전문 강사진을 소개합니다.</p>
                 
                 <!-- 강사진 카드뉴스 이미지 -->
-                <div>
+                <div class="mb-6">
                     <img src="/static/images/instructors_1.png" alt="AIELP 2기 강사진 소개" class="w-full rounded-lg shadow-md">
+                </div>
+                
+                <!-- 강의 계획표 다운로드 버튼 -->
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <h2 class="text-xl font-bold text-gray-900 mb-4">
+                        <i class="fas fa-calendar-alt text-[#093274] mr-2"></i>
+                        강의 계획표
+                    </h2>
+                    <p class="text-gray-600 mb-4">
+                        AIELP 2기 전체 강의 일정과 주제별 상세 내용을 확인하세요.
+                    </p>
+                    <a href="/static/AIELP_2기_강의계획표.pdf" 
+                       download="AIELP_2기_강의계획표.pdf"
+                       class="inline-flex items-center px-6 py-3 rounded-lg font-semibold text-white transition-all hover:opacity-90 shadow-lg"
+                       style="background: linear-gradient(135deg, #093274 0%, #fd6f22 100%);">
+                        <i class="fas fa-download mr-2"></i>
+                        강의 계획표 다운로드 (PDF)
+                    </a>
                 </div>
             </div>
             <div class="bg-blue-50 border-l-4 border-[#093274] p-6 rounded-lg">
