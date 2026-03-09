@@ -234,11 +234,10 @@ app.get('/admin/login', (c) => {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ username, password }),
-                    credentials: 'include'  // include로 변경하여 모든 쿠키 포함
+                    credentials: 'include'
                 });
                 
                 console.log('Response status:', response.status);
-                console.log('Response headers:', response.headers);
                 
                 const result = await response.json();
                 console.log('Response data:', result);
@@ -246,16 +245,20 @@ app.get('/admin/login', (c) => {
                 if (result.success) {
                     console.log('Login successful');
                     
-                    // 쿠키가 설정되었는지 확인
-                    console.log('Current cookies:', document.cookie);
+                    // PC 브라우저를 위해 JavaScript로 직접 쿠키 설정
+                    // 24시간 유효, 경로는 /, secure와 SameSite는 브라우저가 자동 처리
+                    const expires = new Date();
+                    expires.setTime(expires.getTime() + (24 * 60 * 60 * 1000)); // 24시간
+                    document.cookie = 'admin_session=authenticated; expires=' + expires.toUTCString() + '; path=/; SameSite=Lax';
                     
-                    // 쿠키 설정을 위한 충분한 대기 시간
-                    await new Promise(resolve => setTimeout(resolve, 300));
+                    console.log('Cookie manually set:', document.cookie);
                     
-                    console.log('Cookies after delay:', document.cookie);
+                    // 쿠키 설정 확인을 위한 짧은 대기
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                    
                     console.log('Redirecting to /admin...');
                     
-                    // location.replace로 변경 (히스토리 남기지 않음)
+                    // 리다이렉트
                     window.location.replace('/admin');
                 } else {
                     errorDiv.textContent = result.message || '로그인 실패';
